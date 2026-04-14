@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<!-- saved from url=(0088)https://ac05a095-0916-44dc-99d4-67b590cb4337-00-i19bdrgjdzv.janeway.replit.dev/tejo.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEJO Design System — Case Study (Light)</title>
+<link href="./TEJO Design System — Case Study (Light)_files/css2" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:#0b0b0b;color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── DESIGN TOKENS ── */
+:root{
+  --ink:#0b0b0b; --ink2:#131313; --ink3:#1a1a1a;
+  --card:#171717; --card2:#1f1f1f;
+  --b1:rgba(255,255,255,0.06); --b2:rgba(255,255,255,0.11);
+  --t1:#fff; --t2:rgba(255,255,255,0.58); --t3:rgba(255,255,255,0.26);
+  --blue:#1F3AF7; --violet:#B000F7; --pink:#F317B0;
+  --g1:linear-gradient(135deg,#B000F7,#1F3AF7);
+  --g2:linear-gradient(92deg,#B000F7 20%,#1F3AF7 100%);
+  /* TEJO product colors */
+  --tejo-appbar:linear-gradient(92deg,#404040 0%,#323232 100%);
+  --tejo-menu:#323232;
+  --tejo-primary:#1F3AF7;
+  --tejo-cta:linear-gradient(92deg,#B000F7 25%,#1F3AF7 104%);
+  --tejo-text:#263238;
+  --tejo-text2:#546e7a;
+  --tejo-divider:rgba(38,50,56,0.12);
+}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 56px}
+.gt{background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{
+  min-height:100vh;background:var(--ink);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,0.06) 1px,transparent 1px);
+  background-size:36px 36px;pointer-events:none;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 20%,transparent 100%);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none}
+.o1{width:680px;height:680px;background:rgba(31,58,247,0.16);top:-180px;right:-100px}
+.o2{width:520px;height:520px;background:rgba(176,0,247,0.11);bottom:-60px;left:-80px}
+.o3{width:280px;height:280px;background:rgba(243,23,176,0.07);top:38%;right:26%}
+
+.hero-inner{position:relative;z-index:2;padding:90px 56px 80px;max-width:1160px;margin:0 auto;width:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:1px solid var(--b2);border-radius:100px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:var(--t3);margin-bottom:44px;background:rgba(255,255,255,0.02);width:fit-content}
+.chip-dot{width:5px;height:5px;border-radius:50%;background:var(--blue)}
+
+.hero-title{font-size:clamp(68px,9vw,128px);font-weight:800;line-height:0.87;letter-spacing:-0.04em;margin-bottom:56px}
+.hero-title .row2{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+
+.hero-bot{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:end}
+.hero-tagline{font-size:16.5px;line-height:1.8;color:var(--t2);max-width:440px;font-weight:400}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--b1);border-radius:14px;overflow:hidden}
+.hs{background:rgba(255,255,255,0.022);padding:20px 22px}
+.hs strong{display:block;font-size:22px;font-weight:800;letter-spacing:-0.02em;margin-bottom:3px}
+.hs span{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);font-weight:500}
+
+.hero-foot{position:relative;z-index:2;padding:0 56px 36px;max-width:1160px;margin:0 auto;width:100%;display:flex;align-items:center;gap:12px}
+.hfl{flex:1;height:1px;background:rgba(255,255,255,0.07)}
+.hft{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--t3);white-space:nowrap}
+
+/* ═══════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════ */
+.sec{padding:120px 0}
+.slbl{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.sn{font-size:10px;letter-spacing:0.2em;color:var(--t3);font-family:'Courier New',monospace}
+.sd{width:26px;height:1px;background:var(--blue)}
+.sm{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.sh2{font-size:clamp(42px,5vw,68px);font-weight:800;line-height:0.91;letter-spacing:-0.03em}
+
+/* ═══════════════════════════════════════
+   CHALLENGE
+═══════════════════════════════════════ */
+.chal{background:var(--ink2)}
+.ch-grid{display:grid;grid-template-columns:5fr 7fr;border:1px solid var(--b1);border-radius:20px;overflow:hidden}
+.ch-l{padding:68px 50px;border-right:1px solid var(--b1);background:var(--ink3);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.ch-h2{font-size:clamp(36px,3.8vw,54px);font-weight:800;line-height:0.95;letter-spacing:-0.03em}
+.ch-h2 em{font-style:normal;background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ch-q{position:relative;padding:24px 24px 24px 32px;background:rgba(31,58,247,0.06);border-radius:8px}
+.ch-q::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--g1);border-radius:3px 0 0 3px}
+.ch-q p{font-size:14px;line-height:1.72;color:rgba(255,255,255,0.8);font-weight:500}
+.ch-r{padding:68px 50px;display:flex;flex-direction:column;gap:20px}
+.ch-r p{font-size:15px;line-height:1.87;color:var(--t2)}
+
+/* ═══════════════════════════════════════
+   PROCESS
+═══════════════════════════════════════ */
+.proc{background:var(--ink)}
+.proc-hdr{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end;margin-bottom:68px}
+.proc-row{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.pc{background:var(--card);padding:34px 24px 38px;cursor:default;transition:background .2s,transform .2s}
+.pc:hover{background:var(--card2);transform:translateY(-5px);z-index:2}
+.pc:first-child{border-radius:16px 2px 2px 16px}
+.pc:last-child{border-radius:2px 16px 16px 2px}
+.pcn{font-size:10px;letter-spacing:0.18em;font-family:'Courier New',monospace;color:var(--t3);margin-bottom:16px}
+.pca{width:100%;height:2px;background:var(--g2);margin-bottom:16px;opacity:.35;border-radius:2px;transition:opacity .2s}
+.pc:hover .pca{opacity:1}
+.pct{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:10px;line-height:1.4}
+.pcb{font-size:11.5px;line-height:1.75;color:var(--t2)}
+
+/* ═══════════════════════════════════════
+   TEJO SCREEN MOCKUPS (pure CSS/HTML)
+   Built from real Figma structure
+═══════════════════════════════════════ */
+
+/* Common browser frame */
+.sf{border-radius:12px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.55),0 0 0 1px rgba(255,255,255,0.05);background:#0c0c0c}
+.sc{background:#1c1c1c;height:28px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,0.05);flex-shrink:0}
+.cd{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cdr{background:#ff5f57}.cdy{background:#ffbd2e}.cdg{background:#28c840}
+
+/* TEJO AppBar */
+.t-appbar{
+  height:44px;background:var(--tejo-appbar);
+  display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0;
+}
+.t-logo{
+  display:flex;align-items:center;gap:5px;flex-shrink:0;
+}
+.t-logo-mark{width:18px;height:18px;background:rgba(255,255,255,0.9);border-radius:3px;position:relative;overflow:hidden}
+.t-logo-mark::after{content:'';position:absolute;bottom:0;left:0;right:0;height:6px;background:linear-gradient(135deg,#B000F7,#1F3AF7);opacity:0.6}
+.t-logo-text{width:56px;height:9px;background:rgba(255,255,255,0.85);border-radius:2px}
+.t-search{
+  flex:1;height:22px;background:rgba(255,255,255,0.07);
+  display:flex;align-items:center;padding:0 8px;gap:6px;
+  max-width:220px;border-bottom:1px solid rgba(255,255,255,0.15);
+}
+.t-search-icon{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.3);flex-shrink:0}
+.t-search-text{height:5px;flex:1;background:rgba(255,255,255,0.18);border-radius:2px}
+.t-appbar-actions{display:flex;gap:4px;align-items:center;margin-left:auto}
+.t-company{height:20px;padding:0 8px;background:rgba(255,255,255,0.06);border-radius:2px;display:flex;align-items:center;gap:4px}
+.t-company-text{height:6px;width:70px;background:rgba(255,255,255,0.6);border-radius:2px}
+.t-company-arr{width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid rgba(255,255,255,0.4)}
+.t-icon-btn{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t-icon-inner{width:11px;height:11px;border-radius:2px;background:rgba(255,255,255,0.35)}
+/* Sparkle icon */
+.t-sparkle{position:relative}
+.t-sparkle .t-icon-inner{background:none}
+.t-sparkle::after{content:'✦';font-size:10px;color:rgba(255,255,255,0.6);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* TEJO AppMenu */
+.t-menu{
+  width:130px;background:var(--tejo-menu);flex-shrink:0;
+  display:flex;flex-direction:column;
+}
+.t-menu-header{
+  padding:7px 12px 7px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.t-menu-product{font-size:11px;font-weight:600;color:rgba(255,255,255,0.9);font-family:'Manrope',sans-serif}
+.t-menu-collapse{width:14px;height:14px;background:rgba(255,255,255,0.15);border-radius:2px;flex-shrink:0}
+.t-menu-items{flex:1;padding:4px 0;display:flex;flex-direction:column;gap:0;overflow:hidden}
+.t-menu-item{
+  display:flex;align-items:center;gap:7px;padding:5px 12px;
+  font-size:9px;color:rgba(255,255,255,0.65);font-family:'Manrope',sans-serif;
+  font-weight:500;
+}
+.t-menu-item.active{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.9)}
+.t-menu-icon{width:10px;height:10px;flex-shrink:0;opacity:0.6}
+/* Icon shapes using CSS */
+.icon-home{border-radius:1px;border:1.5px solid currentColor;position:relative}
+.icon-home::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:3px;height:4px;background:currentColor;border-radius:1px 1px 0 0}
+.t-menu-footer{padding:6px 12px;border-top:1px solid rgba(255,255,255,0.07);flex-shrink:0}
+.t-menu-settings{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center}
+.t-menu-settings::after{content:'';width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.4)}
+
+/* TEJO Context Panel */
+.t-ctx{
+  width:110px;background:#fff;flex-shrink:0;
+  display:flex;flex-direction:column;
+  border-right:1px solid var(--tejo-divider);
+}
+.t-ctx-header{
+  height:40px;padding:0 12px;border-bottom:1px solid var(--tejo-divider);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.t-ctx-title{height:7px;background:var(--tejo-text);border-radius:2px;width:65px}
+.t-ctx-toggle{width:14px;height:14px;border-radius:2px;background:rgba(31,58,247,0.12);flex-shrink:0}
+.t-ctx-items{flex:1;padding:8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.t-ctx-item{height:6px;border-radius:2px;background:rgba(38,50,56,0.1)}
+.t-ctx-item.act{background:rgba(31,58,247,0.25);width:80%}
+.t-ctx-btn{margin:6px 8px;height:22px;background:var(--tejo-primary);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t-ctx-btn-txt{height:5px;width:40px;background:rgba(255,255,255,0.85);border-radius:2px}
+
+/* TEJO main content area */
+.t-main{flex:1;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.t-page-header{
+  height:36px;border-bottom:1px solid var(--tejo-divider);
+  display:flex;align-items:center;padding:0 12px;gap:0;flex-shrink:0;
+}
+.t-tab{height:100%;padding:0 10px;display:flex;align-items:center;font-size:8px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(38,50,56,0.35);border-bottom:2px solid transparent;font-family:'Manrope',sans-serif}
+.t-tab.active{color:var(--tejo-primary);border-bottom-color:var(--tejo-primary)}
+.t-actions{display:flex;gap:5px;margin-left:auto;align-items:center}
+.t-btn-sec{height:20px;padding:0 7px;border:1px solid var(--tejo-primary);border-radius:3px;display:flex;align-items:center}
+.t-btn-sec-lbl{height:5px;width:22px;background:var(--tejo-primary);border-radius:2px;opacity:0.8}
+.t-btn-cta{height:20px;padding:0 7px;background:var(--tejo-cta);border-radius:3px;display:flex;align-items:center;gap:3px;box-shadow:0 2px 8px rgba(40,53,147,0.25)}
+.t-btn-cta-lbl{height:5px;width:22px;background:rgba(255,255,255,0.9);border-radius:2px}
+.t-btn-cta-arr{width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid rgba(255,255,255,0.7)}
+
+/* TEJO DataGrid */
+.t-grid-toolbar{
+  height:28px;border-bottom:1px solid rgba(38,50,56,0.07);
+  display:flex;align-items:center;padding:0 10px;gap:4px;flex-shrink:0;
+  background:rgba(38,50,56,0.01);
+}
+.t-grid-icon{width:20px;height:20px;border-radius:50%;background:rgba(38,50,56,0.06);display:flex;align-items:center;justify-content:center}
+.t-grid-icon-inner{width:10px;height:10px;border-radius:1px;background:rgba(38,50,56,0.25)}
+.t-grid-header{
+  height:36px;border-bottom:1px solid var(--tejo-divider);
+  display:flex;align-items:center;background:rgba(38,50,56,0.02);flex-shrink:0;
+}
+.t-grid-check{width:32px;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t-grid-cb{width:12px;height:12px;border:1.5px solid rgba(38,50,56,0.3);border-radius:2px}
+.t-grid-cell{flex:1;padding:0 8px;display:flex;align-items:center}
+.t-grid-cell-bar{height:6px;border-radius:2px;background:rgba(38,50,56,0.35);width:70%}
+.t-grid-row{
+  height:30px;border-bottom:1px solid rgba(38,50,56,0.07);
+  display:flex;align-items:center;
+}
+.t-grid-row:hover{background:rgba(31,58,247,0.03)}
+.t-grid-data{height:5px;border-radius:2px;background:rgba(38,50,56,0.12);width:80%}
+.t-grid-data.w60{width:60%}
+.t-grid-data.w90{width:90%}
+.t-grid-footer{
+  height:26px;display:flex;align-items:center;justify-content:flex-end;
+  padding:0 10px;gap:10px;flex-shrink:0;
+}
+.t-grid-footer-text{height:5px;border-radius:2px;background:rgba(38,50,56,0.15)}
+.t-grid-nav{display:flex;gap:3px}
+.t-grid-nav-btn{width:16px;height:16px;border-radius:50%;background:rgba(38,50,56,0.06);display:flex;align-items:center;justify-content:center}
+.t-grid-nav-arr{width:4px;height:4px;border-top:1.5px solid rgba(38,50,56,0.3);border-right:1.5px solid rgba(38,50,56,0.3)}
+
+/* TEJO Backdrop */
+.t-backdrop{flex:1;background:rgba(4,10,21,0.7)}
+
+/* TEJO Drawer */
+.t-drawer{
+  width:200px;background:#fff;flex-shrink:0;
+  display:flex;flex-direction:column;
+  box-shadow:-8px 0 40px rgba(40,53,147,0.3);
+  border-left:1px solid rgba(38,50,56,0.08);
+}
+.t-drawer-header{
+  height:52px;padding:0 16px;border-bottom:1px solid var(--tejo-divider);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.t-drawer-title{font-size:13px;font-weight:600;color:var(--tejo-text);font-family:'Manrope',sans-serif}
+.t-drawer-close{width:18px;height:18px;border-radius:50%;background:rgba(38,50,56,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t-drawer-close::before,.t-drawer-close::after{content:'';position:absolute;width:8px;height:1.5px;background:rgba(38,50,56,0.4);border-radius:1px}
+.t-drawer-close::before{transform:rotate(45deg)}
+.t-drawer-close::after{transform:rotate(-45deg)}
+.t-drawer-close{position:relative}
+.t-drawer-body{flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.t-drawer-field{height:32px;border:1px solid var(--tejo-divider);border-radius:4px;background:rgba(38,50,56,0.02);display:flex;align-items:center;padding:0 10px;gap:6px}
+.t-drawer-field-lbl{height:5px;flex:1;background:rgba(38,50,56,0.12);border-radius:2px}
+.t-drawer-section{margin-top:4px}
+.t-drawer-section-hd{height:6px;width:80px;background:rgba(38,50,56,0.35);border-radius:2px;margin-bottom:8px}
+.t-drawer-sub{height:5px;border-radius:2px;background:rgba(38,50,56,0.09);margin-bottom:5px}
+.t-drawer-footer{
+  height:52px;padding:0 16px;border-top:1px solid var(--tejo-divider);
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-shrink:0;
+}
+.t-cancel{font-size:10px;font-weight:700;color:var(--tejo-primary);letter-spacing:0.06em;text-transform:uppercase;font-family:'Manrope',sans-serif}
+.t-action{height:28px;padding:0 14px;background:var(--tejo-primary);border-radius:4px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(31,58,247,0.3)}
+.t-action-lbl{height:6px;width:34px;background:rgba(255,255,255,0.9);border-radius:2px}
+
+/* TEJO 2nd level page header */
+.t-2nd-header{
+  height:56px;border-bottom:1px solid var(--tejo-divider);
+  display:flex;align-items:center;padding:0 14px;gap:8px;flex-shrink:0;
+  background:#fff;
+}
+.t-back{width:16px;height:16px;border-radius:50%;background:rgba(38,50,56,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t-back::after{content:'';width:5px;height:5px;border-left:1.5px solid rgba(38,50,56,0.4);border-bottom:1.5px solid rgba(38,50,56,0.4);transform:rotate(45deg);margin-left:2px}
+.t-page-info{display:flex;flex-direction:column;gap:4px;flex:1}
+.t-page-title{height:8px;background:var(--tejo-text);border-radius:2px;width:100px}
+.t-page-meta{display:flex;gap:8px}
+.t-meta-item{height:5px;border-radius:2px;background:rgba(38,50,56,0.2)}
+.t-tags{display:flex;gap:4px}
+.t-tag{height:16px;padding:0 7px;border-radius:8px;background:rgba(38,50,56,0.07);display:flex;align-items:center}
+.t-tag-lbl{height:5px;width:24px;background:rgba(38,50,56,0.3);border-radius:2px}
+
+/* Filters bar */
+.t-filters-bar{
+  height:36px;border-bottom:1px solid var(--tejo-divider);
+  display:flex;align-items:center;padding:0 12px;gap:6px;flex-shrink:0;
+  background:#fff;
+}
+.t-filter-chip{height:22px;padding:0 10px;border:1px solid rgba(38,50,56,0.18);border-radius:100px;display:flex;align-items:center;gap:4px}
+.t-filter-chip-lbl{height:5px;width:36px;background:rgba(38,50,56,0.25);border-radius:2px}
+.t-filter-chip-x{width:8px;height:8px;border-radius:50%;background:rgba(38,50,56,0.2)}
+
+/* ═══════════════════════════════════════
+   PARALLAX SCREENS SECTION
+═══════════════════════════════════════ */
+.screens-sec{background:var(--ink2);overflow:hidden;padding:120px 0 0}
+
+.parallax-stage{
+  position:relative;height:640px;
+  margin:0 -56px;overflow:hidden;
+}
+.px-layer{position:absolute;will-change:transform;transition:transform 0s linear}
+.px-l1{left:32px;top:48px;width:620px;z-index:1;opacity:0.75}
+.px-l2{left:160px;top:-16px;width:700px;z-index:2}
+.px-l3{right:32px;top:60px;width:300px;z-index:3}
+.px-l4{left:680px;top:280px;width:260px;z-index:4}
+
+/* Floating info card */
+.float-card{
+  background:rgba(16,16,16,0.96);border:1px solid var(--b2);border-radius:12px;
+  padding:16px 20px;backdrop-filter:blur(20px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.65);
+}
+.fc-tag{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:8px}
+.fc-name{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.fc-sub{font-size:11px;color:var(--t3)}
+.fc-pills{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap}
+.fpill{font-size:9px;padding:3px 9px;border-radius:100px;border:1px solid rgba(255,255,255,0.1);color:var(--t2);background:rgba(255,255,255,0.04)}
+.fpill.on{background:rgba(31,58,247,0.14);border-color:rgba(31,58,247,0.38);color:#7b9bff}
+
+/* Horizontal strip */
+.strip-wrap{padding:48px 0 120px}
+.strip{display:flex;gap:16px;padding:0 56px 20px;overflow-x:auto;scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.s-item{flex-shrink:0;border-radius:10px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.05);background:#0c0c0c;position:relative}
+.s-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.88));padding:28px 14px 11px}
+.scl{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.4);font-weight:600}
+.scn{font-size:11.5px;font-weight:600;color:rgba(255,255,255,0.82)}
+.s-cap.lt{background:linear-gradient(transparent,rgba(38,50,56,0.85))}
+.s-cap.lt .scl{color:rgba(38,50,56,0.45)}
+.s-cap.lt .scn{color:rgba(38,50,56,0.78)}
+
+/* ═══════════════════════════════════════
+   COMPONENT ANATOMY
+═══════════════════════════════════════ */
+.comp-sec{background:var(--ink);padding:120px 0}
+.comp-h2{font-size:clamp(42px,5vw,68px);font-weight:800;line-height:0.91;letter-spacing:-0.03em;max-width:600px;margin-bottom:72px}
+
+.anat-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px}
+.anat-card{background:var(--card);border:1px solid var(--b1);padding:44px 40px;transition:border-color .25s}
+.anat-card:hover{border-color:var(--b2)}
+.anat-card:first-child{border-radius:16px 2px 2px 16px}
+.anat-card:last-child{border-radius:2px 16px 16px 2px}
+.anat-card:only-child{border-radius:16px}
+.ac-tag{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:14px}
+.ac-name{font-size:21px;font-weight:800;letter-spacing:-0.02em;margin-bottom:11px}
+.ac-desc{font-size:13.5px;line-height:1.78;color:var(--t2);margin-bottom:20px}
+.ac-props{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:24px}
+.ac-prop{font-size:9.5px;padding:3px 9px;border-radius:100px;border:1px solid rgba(255,255,255,0.09);color:var(--t3);background:rgba(255,255,255,0.02)}
+
+.mini-sf{border-radius:7px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.4),0 0 0 1px rgba(255,255,255,0.05);background:#0c0c0c;margin-top:4px}
+.mini-sc{height:20px;background:#1a1a1a;display:flex;align-items:center;padding:0 8px;gap:3px;border-bottom:1px solid rgba(255,255,255,0.04)}
+.mini-cd{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* ═══════════════════════════════════════
+   SOLUTION HIGHLIGHTS
+═══════════════════════════════════════ */
+.sol-sec{background:var(--ink2);padding:120px 0}
+.sol-h2{font-size:clamp(42px,5vw,68px);font-weight:800;line-height:0.91;letter-spacing:-0.03em;max-width:640px;margin-bottom:72px}
+.sol-blocks{display:flex;flex-direction:column;gap:2px}
+.sb{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--b1);border-radius:20px;overflow:hidden;transition:border-color .3s}
+.sb:hover{border-color:var(--b2)}
+.sb.flip .st{order:2}.sb.flip .sv{order:1}
+.st{padding:60px 46px;background:var(--card);display:flex;flex-direction:column;justify-content:center;gap:15px}
+.stn{font-size:10px;letter-spacing:0.18em;font-family:'Courier New',monospace;color:var(--t3)}
+.stt{font-size:24px;font-weight:800;letter-spacing:-0.02em;line-height:1.2}
+.stb{font-size:14px;line-height:1.87;color:var(--t2)}
+.sv{background:var(--ink3);min-height:360px;display:flex;align-items:center;justify-content:center;padding:28px;overflow:hidden;position:relative}
+
+/* Token visualization */
+.tv{width:100%;display:flex;flex-direction:column;gap:16px}
+.tvl{font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--t3);font-family:'Courier New',monospace;margin-bottom:3px}
+.tvs{display:flex;gap:7px;flex-wrap:wrap}
+.tvsw{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tvc{width:40px;height:40px;border-radius:9px;box-shadow:0 4px 12px rgba(0,0,0,0.38)}
+.tvna{font-size:8px;letter-spacing:0.08em;color:var(--t3);text-transform:uppercase;text-align:center}
+.tvsc{display:flex;gap:6px;align-items:flex-end}
+.tvsp{border-radius:4px;background:rgba(31,58,247,0.22);border:1px solid rgba(31,58,247,0.28);flex-shrink:0}
+.tvm{display:flex;gap:7px}
+.tvmo{flex:1;height:34px;border-radius:8px;display:flex;align-items:center;padding:0 10px;gap:7px}
+.tvmd{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.tvmb{height:5px;flex:1;border-radius:2px}
+.tvdk{background:#111;border:1px solid rgba(255,255,255,0.07)}
+.tvdk .tvmd{background:#1F3AF7}.tvdk .tvmb{background:rgba(255,255,255,0.1)}
+.tvlt{background:#fff;border:1px solid rgba(0,0,0,0.07)}
+.tvlt .tvmd{background:#1F3AF7}.tvlt .tvmb{background:rgba(0,0,0,0.1)}
+
+/* ═══════════════════════════════════════
+   RESULTS
+═══════════════════════════════════════ */
+.res-sec{background:var(--ink);position:relative;overflow:hidden;padding:120px 0}
+.rbg{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none}
+.rb1{width:600px;height:600px;background:rgba(31,58,247,0.1);top:-150px;right:-50px}
+.rb2{width:400px;height:400px;background:rgba(176,0,247,0.07);bottom:-80px;left:80px}
+.res-in{position:relative;z-index:2}
+.rh{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:68px}
+.mets{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:48px}
+.met{background:var(--card);border:1px solid var(--b1);padding:44px 32px;position:relative;overflow:hidden;transition:border-color .25s}
+.met:first-child{border-radius:16px 2px 2px 16px}
+.met:last-child{border-radius:2px 16px 16px 2px}
+.met:hover{border-color:var(--b2)}
+.met::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--g2)}
+.mv{font-size:clamp(38px,4.5vw,56px);font-weight:800;line-height:1;letter-spacing:-0.03em;background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.md{font-size:12.5px;line-height:1.65;color:var(--t2);max-width:200px}
+.rnat{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.rn{background:var(--card);border:1px solid var(--b1);padding:40px 36px}
+.rn:first-child{border-radius:16px 2px 2px 16px}
+.rn:last-child{border-radius:2px 16px 16px 2px}
+.rn p{font-size:14px;line-height:1.87;color:var(--t2)}
+.rn p strong{color:rgba(255,255,255,0.85);font-weight:600}
+
+/* ═══════════════════════════════════════
+   LEARNINGS
+═══════════════════════════════════════ */
+.learn-sec{background:var(--ink2);padding:120px 0}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.lc{background:var(--card);border:1px solid var(--b1);padding:44px 32px;transition:background .25s,border-color .25s}
+.lc:first-child{border-radius:16px 2px 2px 16px}
+.lc:last-child{border-radius:2px 16px 16px 2px}
+.lc:hover{background:var(--card2);border-color:var(--b2)}
+.ln{font-size:10px;letter-spacing:0.18em;font-family:'Courier New',monospace;color:var(--t3);margin-bottom:20px}
+.lb{width:100%;height:1px;background:var(--g2);opacity:.3;margin-bottom:20px}
+.lt{font-size:15.5px;font-weight:700;letter-spacing:-0.01em;margin-bottom:11px;line-height:1.3}
+.lbd{font-size:13px;line-height:1.85;color:var(--t2)}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+.foot{background:var(--ink);border-top:1px solid var(--b1);padding:40px 56px}
+.fi{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.fl{display:flex;flex-direction:column;gap:5px}
+.fname{font-size:16px;font-weight:800;letter-spacing:-0.02em}
+.fmeta{font-size:11px;letter-spacing:0.08em;color:var(--t3)}
+.fpill-footer{display:inline-flex;align-items:center;gap:8px;padding:8px 17px;border:1px solid var(--b2);border-radius:100px;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t2)}
+.fp-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(31,58,247,0.8);animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════ */
+.rev{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s ease}
+.rev.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* Hero animations */
+@keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.chip{animation:fu .7s ease both}
+.hero-title{animation:fu .7s .12s ease both}
+.hero-bot{animation:fu .7s .26s ease both}
+.hero-foot{animation:fu .7s .4s ease both}
+
+/* Responsive */
+@media(max-width:900px){
+  .wrap,.hero-inner,.hero-foot,.foot{padding-left:28px;padding-right:28px}
+  .hero-inner{padding-top:60px;padding-bottom:52px}
+  .hero-bot,.ch-grid,.proc-hdr,.rh,.rnat,.sb,.anat-row{grid-template-columns:1fr}
+  .ch-l{border-right:none;border-bottom:1px solid var(--b1)}
+  .sb.flip .st,.sb.flip .sv{order:unset}
+  .proc-row{grid-template-columns:1fr 1fr}
+  .mets{grid-template-columns:1fr}
+  .met:first-child,.met:last-child,.lc:first-child,.lc:last-child,.anat-card:first-child,.anat-card:last-child{border-radius:12px}
+  .lgrid{grid-template-columns:1fr}
+  .parallax-stage{height:320px;margin:0}
+  .px-l1{width:260px;left:8px;top:16px}
+  .px-l2{width:300px;left:50px;top:-8px}
+  .px-l3{width:200px;right:8px;top:30px}
+  .px-l4{display:none}
+  .strip{padding:0 28px 20px}
+  .fi{flex-direction:column;gap:20px;align-items:flex-start}
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATES SECTION — CINEMATIC STICKY SCROLL REDESIGN
+   Replace old .screens-sec / .parallax-stage / .strip-wrap
+═══════════════════════════════════════════════════════════ */
+
+/* Remove old rules that conflict */
+.screens-sec{all:unset;display:block}
+.parallax-stage,.strip-wrap,.px-layer,.px-l1,.px-l2,.px-l3,.px-l4{all:unset;display:block}
+.float-card,.fc-tag,.fc-name,.fc-sub,.fc-pills,.fpill{all:unset;display:block}
+
+/* ── OUTER WRAPPER ── */
+.tmpl-section{
+  background:#ECEAE4;
+  position:relative;
+}
+
+/* ── HEADER (normal flow, sits above sticky area) ── */
+.tmpl-header{
+  padding:120px 56px 64px;
+  max-width:1160px;
+  margin:0 auto;
+}
+.tmpl-eyebrow{
+  display:flex;align-items:center;gap:11px;margin-bottom:20px;
+}
+.tmpl-h2{
+  font-size:clamp(44px,5.5vw,72px);
+  font-weight:800;line-height:0.9;letter-spacing:-0.03em;
+  color:#111;
+}
+.tmpl-h2 em{
+  font-style:italic;
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  background:linear-gradient(92deg,#B000F7 20%,#1F3AF7 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── STICKY SCROLL STAGE ── */
+.tmpl-scroll-track{
+  /* 5 panels × 100vh each gives us 500vh of scroll travel */
+  height:500vh;
+  position:relative;
+}
+.tmpl-sticky{
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:stretch;
+}
+
+/* ── LEFT PANEL — template titles that swap on scroll ── */
+.tmpl-left{
+  width:340px;
+  flex-shrink:0;
+  background:#111;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:56px 48px;
+  position:relative;
+  z-index:10;
+}
+.tmpl-counter{
+  font-size:72px;
+  font-weight:800;
+  line-height:1;
+  letter-spacing:-0.04em;
+  color:rgba(255,255,255,0.06);
+  margin-bottom:24px;
+  font-family:'Manrope',sans-serif;
+  transition:none;
+}
+.tmpl-name{
+  font-size:22px;
+  font-weight:800;
+  color:#fff;
+  letter-spacing:-0.02em;
+  line-height:1.2;
+  margin-bottom:12px;
+  transition:opacity .3s;
+}
+.tmpl-desc{
+  font-size:13px;
+  line-height:1.75;
+  color:rgba(255,255,255,0.5);
+  margin-bottom:32px;
+  transition:opacity .3s;
+}
+/* Component pills */
+.tmpl-pills{
+  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:40px;
+}
+.tmpl-pill{
+  font-size:9px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;
+  padding:4px 10px;border-radius:100px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.5);
+  transition:background .3s,color .3s,border-color .3s;
+}
+.tmpl-pill.active{
+  background:rgba(31,58,247,0.2);
+  border-color:rgba(31,58,247,0.5);
+  color:#8fa4ff;
+}
+/* Progress dots */
+.tmpl-dots{
+  display:flex;gap:8px;align-items:center;
+}
+.tmpl-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  transition:background .3s,transform .3s;
+  cursor:pointer;
+}
+.tmpl-dot.active{
+  background:#fff;
+  transform:scale(1.4);
+}
+/* Top gradient overlay on left panel */
+.tmpl-left::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:120px;
+  background:linear-gradient(to bottom,rgba(17,17,17,0.4) 0%,transparent 100%);
+  pointer-events:none;
+}
+/* Accent bar on left */
+.tmpl-left-bar{
+  position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(to bottom,transparent 0%,#B000F7 40%,#1F3AF7 100%);
+}
+
+/* ── PROGRESS BAR (vertical, inside left panel) ── */
+
+
+/* ── RIGHT PANEL — screen mockups ── */
+.tmpl-right{
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  background:#1a1a1a;
+}
+/* subtle vignette on right panel */
+.tmpl-right::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 90% 90% at 50% 50%, transparent 45%, rgba(0,0,0,0.25) 100%);
+}
+
+/* ── PROGRESS BAR ── */
+.tmpl-progress-track{
+  position:absolute;
+  right:20px;top:50%;transform:translateY(-50%);
+  height:100px;width:2px;
+  background:rgba(255,255,255,0.08);
+  border-radius:2px;
+}
+.tmpl-progress-fill{
+  position:absolute;top:0;left:0;right:0;
+  background:linear-gradient(to bottom,#B000F7,#1F3AF7);
+  border-radius:2px;height:25%;
+  transition:height .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 8px rgba(176,0,247,0.4);
+}
+
+/* ── SCROLL HINT ── */
+.tmpl-scroll-hint{
+  display:flex;align-items:center;gap:9px;
+  margin-bottom:20px;
+  transition:opacity .6s ease;
+}
+.tmpl-scroll-hint.hidden{opacity:0;pointer-events:none}
+.tmpl-hint-icon{
+  width:20px;height:32px;border-radius:10px;
+  border:1.5px solid rgba(255,255,255,0.22);
+  position:relative;flex-shrink:0;
+}
+.tmpl-hint-wheel{
+  position:absolute;left:50%;top:5px;transform:translateX(-50%);
+  width:3px;height:7px;background:rgba(255,255,255,0.65);
+  border-radius:2px;
+  animation:tmplWheel 1.5s cubic-bezier(.45,0,.55,1) infinite;
+}
+@keyframes tmplWheel{
+  0%{transform:translateX(-50%) translateY(0);opacity:1}
+  75%{transform:translateX(-50%) translateY(10px);opacity:0}
+  76%{transform:translateX(-50%) translateY(0);opacity:0}
+  100%{transform:translateX(-50%) translateY(0);opacity:1}
+}
+.tmpl-hint-txt{
+  font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(255,255,255,0.28);font-weight:600;font-family:'Manrope',sans-serif;line-height:1.45;
+}
+
+/* ── SYNOPSIS (bottom gradient of right panel) ── */
+.tmpl-synopsis{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:60px 48px 26px;
+  background:linear-gradient(transparent,rgba(8,8,8,0.94) 55%);
+  pointer-events:none;z-index:5;
+}
+.tmpl-synopsis-label{
+  font-size:9px;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.25);font-weight:600;margin-bottom:7px;
+  font-family:'Manrope',sans-serif;
+}
+.tmpl-synopsis-text{
+  font-size:13px;line-height:1.65;color:rgba(255,255,255,0.58);
+  font-family:'Manrope',sans-serif;font-weight:400;max-width:660px;
+}
+.tmpl-synopsis-text strong{color:rgba(255,255,255,0.86);font-weight:600}
+.tmpl-synopsis-text em{
+  font-style:normal;font-weight:600;
+  background:linear-gradient(92deg,#B000F7,#1F3AF7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── STEP BADGE (top-right of right panel) ── */
+.tmpl-step-badge{
+  position:absolute;top:20px;right:28px;
+  display:flex;align-items:center;gap:6px;z-index:6;
+}
+.tmpl-step-num{
+  font-size:11px;font-weight:700;color:rgba(255,255,255,0.42);
+  font-family:'Manrope',sans-serif;letter-spacing:0.06em;
+}
+.tmpl-step-sep{width:14px;height:1px;background:rgba(255,255,255,0.14)}
+.tmpl-step-total{font-size:11px;color:rgba(255,255,255,0.2);font-family:'Manrope',sans-serif}
+/* Each screen slide */
+.tmpl-slide{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:32px 40px;
+  opacity:0;
+  transform:translateY(36px) scale(0.98);
+  transition:opacity .3s cubic-bezier(.4,0,.2,1), transform .3s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+  will-change:opacity,transform;
+}
+.tmpl-slide.active{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+.tmpl-slide.exit-up{
+  opacity:0;
+  transform:translateY(-36px) scale(0.98);
+  transition:opacity .25s cubic-bezier(.4,0,.2,1), transform .25s cubic-bezier(.4,0,.2,1);
+}
+
+/* Browser chrome wrapper */
+.tmpl-browser{
+  width:100%;
+  max-width:960px;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0 32px 80px rgba(0,0,0,0.7),
+    0 8px 24px rgba(0,0,0,0.4);
+  background:#0e0e0e;
+}
+.tmpl-chrome{
+  height:32px;
+  background:#1e1e1e;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:center;padding:0 14px;gap:7px;
+  flex-shrink:0;
+}
+.t-chrome-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.t-chrome-r{background:#ff5f57}
+.t-chrome-y{background:#ffbd2e}
+.t-chrome-g{background:#28c840}
+.tmpl-chrome-url{
+  flex:1;height:18px;background:rgba(255,255,255,0.05);
+  border-radius:4px;margin:0 12px;
+  display:flex;align-items:center;padding:0 10px;gap:6px;
+}
+.tmpl-chrome-url-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15);flex-shrink:0}
+.tmpl-chrome-url-bar{height:4px;flex:1;background:rgba(255,255,255,0.1);border-radius:2px}
+
+/* ── BOTTOM STRIP — template thumbnails ── */
+.tmpl-strip{
+  background:#111;
+  padding:24px 40px;
+  display:flex;gap:12px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  flex-shrink:0;
+}
+.tmpl-thumb{
+  flex:1;height:64px;border-radius:8px;
+  overflow:hidden;position:relative;
+  cursor:pointer;
+  border:2px solid transparent;
+  transition:border-color .25s, opacity .25s;
+  opacity:0.45;
+  background:#0e0e0e;
+}
+.tmpl-thumb.active{
+  border-color:rgba(31,58,247,0.6);
+  opacity:1;
+}
+.tmpl-thumb:hover{opacity:0.75}
+.tmpl-thumb-inner{
+  width:200%;height:200%;
+  transform:scale(0.5);
+  transform-origin:top left;
+  pointer-events:none;
+}
+
+/* ── TEJO SCREEN COMPONENTS ── (re-declared at smaller scale) ── */
+/* These are shared with the anatomy section — same tokens */
+.ts-app{height:32px;background:linear-gradient(92deg,#404040,#323232);display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0}
+.ts-logo{display:flex;align-items:center;gap:4px}
+.ts-logo-mark{width:14px;height:14px;background:rgba(255,255,255,0.9);border-radius:2px;flex-shrink:0;position:relative;overflow:hidden}
+.ts-logo-mark::after{content:'';position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(135deg,#B000F7,#1F3AF7);opacity:0.6}
+.ts-logo-txt{width:48px;height:7px;background:rgba(255,255,255,0.8);border-radius:2px}
+.ts-search{flex:1;max-width:200px;height:18px;background:rgba(255,255,255,0.07);display:flex;align-items:center;padding:0 7px;gap:5px;border-bottom:1px solid rgba(255,255,255,0.15)}
+.ts-search-ic{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.3);flex-shrink:0}
+.ts-search-bar{height:4px;flex:1;background:rgba(255,255,255,0.16);border-radius:2px}
+.ts-appactions{display:flex;gap:4px;align-items:center;margin-left:auto}
+.ts-company{height:17px;padding:0 7px;background:rgba(255,255,255,0.06);border-radius:2px;display:flex;align-items:center;gap:4px}
+.ts-co-txt{height:5px;width:60px;background:rgba(255,255,255,0.55);border-radius:2px}
+.ts-co-arr{width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid rgba(255,255,255,0.35)}
+.ts-icon{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.08)}
+
+.ts-body{display:flex;flex:1;overflow:hidden}
+.ts-menu{width:116px;background:#323232;flex-shrink:0;display:flex;flex-direction:column}
+.ts-menu-hdr{padding:6px 10px 6px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ts-menu-prod{font-size:10px;font-weight:700;color:rgba(255,255,255,0.9);font-family:'Manrope',sans-serif}
+.ts-menu-col{width:12px;height:12px;background:rgba(255,255,255,0.15);border-radius:2px}
+.ts-menu-items{flex:1;padding:4px 0;overflow:hidden}
+.ts-mi{display:flex;align-items:center;gap:6px;padding:4px 10px;font-size:8.5px;color:rgba(255,255,255,0.6);font-family:'Manrope',sans-serif}
+.ts-mi.on{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.92)}
+.ts-mi-ic{width:9px;height:9px;background:rgba(255,255,255,0.22);border-radius:2px;flex-shrink:0}
+.ts-mi.on .ts-mi-ic{background:rgba(255,255,255,0.45)}
+.ts-menu-foot{padding:5px 10px;border-top:1px solid rgba(255,255,255,0.07);flex-shrink:0}
+.ts-settings{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.25)}
+
+/* Context panel */
+.ts-ctx{width:100px;background:#fff;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid rgba(38,50,56,0.1)}
+.ts-ctx-hdr{height:34px;padding:0 10px;border-bottom:1px solid rgba(38,50,56,0.1);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ts-ctx-title{height:6px;background:#263238;border-radius:2px;width:60px}
+.ts-ctx-tog{width:12px;height:12px;border-radius:2px;background:rgba(31,58,247,0.12)}
+.ts-ctx-items{flex:1;padding:7px 8px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.ts-ctx-i{height:5px;border-radius:2px;background:rgba(38,50,56,0.1)}
+.ts-ctx-i.a{background:rgba(31,58,247,0.28);width:78%}
+.ts-ctx-btn{margin:5px 8px;height:20px;background:#1F3AF7;border-radius:3px}
+
+/* Collapsed ctx (icon-only) */
+.ts-ctx-col{width:32px;background:#fff;border-right:1px solid rgba(38,50,56,0.1);flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:6px}
+.ts-ctx-col-ic{width:16px;height:16px;border-radius:2px;background:rgba(38,50,56,0.07)}
+.ts-ctx-col-ic.a{background:rgba(31,58,247,0.14)}
+
+/* Main content area */
+.ts-main{flex:1;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.ts-tabs{height:32px;border-bottom:1px solid rgba(38,50,56,0.1);display:flex;align-items:center;padding:0 10px;flex-shrink:0}
+.ts-tab{height:100%;padding:0 9px;display:flex;align-items:center;font-size:7.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(38,50,56,0.32);border-bottom:2px solid transparent;font-family:'Manrope',sans-serif}
+.ts-tab.a{color:#1F3AF7;border-bottom-color:#1F3AF7}
+.ts-actions-row{display:flex;gap:5px;margin-left:auto;align-items:center}
+.ts-btn-outline{height:18px;padding:0 7px;border:1px solid #1F3AF7;border-radius:3px;display:flex;align-items:center}
+.ts-btn-outline-bar{height:4px;width:20px;background:#1F3AF7;border-radius:2px;opacity:0.75}
+.ts-btn-cta{height:18px;padding:0 7px;background:linear-gradient(92deg,#B000F7 25%,#1F3AF7 104%);border-radius:3px;display:flex;align-items:center}
+.ts-btn-cta-bar{height:4px;width:20px;background:rgba(255,255,255,0.88);border-radius:2px}
+
+/* Filters bar */
+.ts-filters{height:30px;border-bottom:1px solid rgba(38,50,56,0.08);display:flex;align-items:center;padding:0 10px;gap:5px;flex-shrink:0}
+.ts-chip{height:18px;padding:0 8px;border:1px solid rgba(38,50,56,0.16);border-radius:100px;display:flex;align-items:center;gap:4px}
+.ts-chip-lbl{height:4px;border-radius:2px;background:rgba(38,50,56,0.22)}
+.ts-chip-x{width:7px;height:7px;border-radius:50%;background:rgba(38,50,56,0.18)}
+
+/* Grid toolbar */
+.ts-toolbar{height:26px;border-bottom:1px solid rgba(38,50,56,0.06);display:flex;align-items:center;padding:0 9px;gap:4px;flex-shrink:0;background:rgba(38,50,56,0.01)}
+.ts-tb-ic{width:18px;height:18px;border-radius:50%;background:rgba(38,50,56,0.05);display:flex;align-items:center;justify-content:center}
+.ts-tb-ic-inner{width:9px;height:9px;border-radius:2px;background:rgba(38,50,56,0.22)}
+
+/* DataGrid */
+.ts-grid-hdr{height:32px;border-bottom:1px solid rgba(38,50,56,0.1);display:flex;align-items:center;background:rgba(38,50,56,0.015);flex-shrink:0}
+.ts-grid-check{width:28px;display:flex;align-items:center;justify-content:center;height:100%}
+.ts-grid-cb{width:11px;height:11px;border:1.5px solid rgba(38,50,56,0.28);border-radius:2px}
+.ts-grid-cell{flex:1;padding:0 7px;display:flex;align-items:center}
+.ts-grid-cell-bar{height:5px;border-radius:2px;background:rgba(38,50,56,0.32);width:68%}
+.ts-grid-row{height:26px;border-bottom:1px solid rgba(38,50,56,0.06);display:flex;align-items:center}
+.ts-grid-data{height:4px;border-radius:2px;background:rgba(38,50,56,0.1)}
+.ts-grid-footer{height:24px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;gap:9px;flex-shrink:0}
+.ts-grid-footer-txt{height:4px;border-radius:2px;background:rgba(38,50,56,0.14)}
+
+/* Backdrop */
+.ts-backdrop{flex:1;background:rgba(4,10,21,0.7)}
+
+/* Drawer */
+.ts-drawer{width:185px;background:#fff;flex-shrink:0;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(40,53,147,0.28);border-left:1px solid rgba(38,50,56,0.08)}
+.ts-drawer-hdr{height:46px;padding:0 14px;border-bottom:1px solid rgba(38,50,56,0.1);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ts-drawer-title{font-size:11px;font-weight:700;color:#263238;font-family:'Manrope',sans-serif}
+.ts-drawer-x{width:16px;height:16px;border-radius:50%;background:rgba(38,50,56,0.1);position:relative}
+.ts-drawer-x::before,.ts-drawer-x::after{content:'';position:absolute;width:7px;height:1.5px;background:rgba(38,50,56,0.4);border-radius:1px;top:50%;left:50%;transform-origin:center}
+.ts-drawer-x::before{transform:translate(-50%,-50%) rotate(45deg)}
+.ts-drawer-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.ts-drawer-body{flex:1;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.ts-drawer-field{height:28px;border:1px solid rgba(38,50,56,0.12);border-radius:4px;background:rgba(38,50,56,0.02);display:flex;align-items:center;padding:0 9px;gap:5px}
+.ts-drawer-field-bar{height:4px;flex:1;background:rgba(38,50,56,0.1);border-radius:2px}
+.ts-drawer-section-hd{height:5px;width:70px;background:rgba(38,50,56,0.3);border-radius:2px;margin-bottom:7px}
+.ts-drawer-sub{height:4px;border-radius:2px;background:rgba(38,50,56,0.08);margin-bottom:4px}
+.ts-drawer-foot{height:46px;padding:0 14px;border-top:1px solid rgba(38,50,56,0.08);display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0}
+.ts-cancel{font-size:9px;font-weight:700;color:#1F3AF7;letter-spacing:0.07em;text-transform:uppercase;font-family:'Manrope',sans-serif}
+.ts-action-btn{height:24px;padding:0 12px;background:#1F3AF7;border-radius:4px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(31,58,247,0.3)}
+.ts-action-btn-bar{height:5px;width:28px;background:rgba(255,255,255,0.88);border-radius:2px}
+
+/* 2nd level page header */
+.ts-page-hdr{height:50px;border-bottom:1px solid rgba(38,50,56,0.1);display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;background:#fff}
+.ts-back{width:20px;height:20px;border-radius:50%;background:rgba(38,50,56,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ts-back::after{content:'';width:6px;height:6px;border-left:1.5px solid rgba(38,50,56,0.4);border-bottom:1.5px solid rgba(38,50,56,0.4);transform:rotate(45deg);margin-left:3px}
+.ts-page-info{display:flex;flex-direction:column;gap:4px;flex:1}
+.ts-page-title{height:8px;background:#263238;border-radius:2px;width:90px}
+.ts-page-meta{display:flex;gap:7px}
+.ts-meta{height:4px;border-radius:2px;background:rgba(38,50,56,0.18)}
+.ts-tags{display:flex;gap:4px}
+.ts-tag{height:15px;padding:0 7px;border-radius:8px;background:rgba(38,50,56,0.07);display:flex;align-items:center}
+.ts-tag-bar{height:4px;width:22px;background:rgba(38,50,56,0.28);border-radius:2px}
+
+
+/* ════════════════════════════════════════
+   SOLUTION HIGHLIGHTS — FULL REIMAGINE
+   Narrative horizontal layouts, not cards
+════════════════════════════════════════ */
+.sol2-sec{
+  background:#F4F3EF;
+  padding:120px 0 0;
+  overflow:hidden;
+}
+
+/* ── HEADER ── */
+.sol2-header{
+  padding:0 56px 80px;
+  max-width:1160px;margin:0 auto;
+}
+.sol2-kicker{
+  font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+  font-weight:700;color:#1F3AF7;margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.sol2-kicker::before{content:'';display:block;width:24px;height:1px;background:#1F3AF7}
+.sol2-h2{
+  font-size:clamp(48px,5.5vw,76px);
+  font-weight:800;line-height:0.88;letter-spacing:-0.035em;color:#111;
+}
+.sol2-h2 em{
+  font-style:italic;font-family:'Playfair Display',serif;font-weight:700;
+  background:linear-gradient(92deg,#B000F7 20%,#1F3AF7 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── DECISION BLOCKS ── */
+.sol2-decision{
+  position:relative;
+  border-top:1px solid rgba(0,0,0,0.09);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:560px;
+  overflow:hidden;
+  cursor:default;
+}
+.sol2-decision:last-child{border-bottom:1px solid rgba(0,0,0,0.09)}
+
+/* Left: text side */
+.sol2-text{
+  padding:72px 56px 72px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:#F4F3EF;
+  position:relative;z-index:2;
+}
+.sol2-n{
+  font-size:11px;letter-spacing:0.2em;font-family:'Courier New',monospace;
+  color:#999;font-weight:600;margin-bottom:28px;display:block;
+}
+.sol2-title{
+  font-size:clamp(24px,2.8vw,36px);font-weight:800;
+  letter-spacing:-0.025em;line-height:1.1;color:#111;
+  margin-bottom:24px;
+}
+.sol2-body{
+  font-size:15.5px;line-height:1.85;color:#555;
+  max-width:440px;margin-bottom:36px;
+}
+/* Decision impact line */
+.sol2-impact{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:20px 22px;
+  background:#fff;border-radius:10px;
+  border:1px solid rgba(0,0,0,0.07);
+  box-shadow:0 2px 8px rgba(0,0,0,0.04);
+}
+.sol2-impact-icon{
+  width:36px;height:36px;border-radius:8px;flex-shrink:0;
+  background:linear-gradient(135deg,#B000F7,#1F3AF7);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.sol2-impact-text{display:flex;flex-direction:column;gap:3px}
+.sol2-impact-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#999;font-weight:600}
+.sol2-impact-value{font-size:14px;font-weight:700;color:#111;line-height:1.3}
+
+/* Right: visual side */
+.sol2-visual{
+  position:relative;overflow:hidden;
+  background:#ECEAE4;
+  display:flex;align-items:center;justify-content:center;
+}
+.sol2-decision:nth-child(even) .sol2-text{order:2;background:#ECEAE4}
+.sol2-decision:nth-child(even) .sol2-visual{order:1;background:#F4F3EF}
+
+/* Hover: subtle lift on text side */
+.sol2-decision:hover .sol2-text{background:#fafaf8}
+.sol2-decision:nth-child(even):hover .sol2-text{background:#e7e5df}
+
+/* ── VISUAL 1: Token System — Layered token tree ── */
+.sol2-token-tree{
+  width:100%;padding:48px;display:flex;flex-direction:column;gap:20px;
+}
+.sol2-tok-section{
+  background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,0.07),0 4px 16px rgba(0,0,0,0.04);
+  border:1px solid rgba(0,0,0,0.06);
+}
+.sol2-tok-hdr{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 18px;border-bottom:1px solid rgba(0,0,0,0.06);
+  background:rgba(0,0,0,0.02);
+}
+.sol2-tok-icon{
+  width:28px;height:28px;border-radius:7px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+}
+.sol2-tok-title{font-size:11px;font-weight:700;color:#111;letter-spacing:0.02em;flex:1}
+.sol2-tok-count{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#999;background:rgba(0,0,0,0.05);padding:2px 8px;border-radius:100px}
+.sol2-tok-body{padding:14px 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Color token swatches — larger, with real values */
+.sol2-swatch{display:flex;flex-direction:column;align-items:center;gap:5px}
+.sol2-swatch-color{
+  width:48px;height:48px;border-radius:12px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.15),inset 0 0 0 1px rgba(0,0,0,0.06);
+}
+.sol2-swatch-name{font-size:8.5px;letter-spacing:0.06em;color:#888;text-align:center;font-weight:500}
+.sol2-swatch-val{font-size:8px;letter-spacing:0.04em;color:#bbb;font-family:'Courier New',monospace}
+
+/* Spacing scale */
+.sol2-spacing-row{display:flex;gap:6px;align-items:flex-end}
+.sol2-sp{border-radius:4px;background:linear-gradient(135deg,rgba(176,0,247,0.18),rgba(31,58,247,0.18));border:1px solid rgba(31,58,247,0.2);flex-shrink:0}
+
+/* Typography sample */
+.sol2-type-sample{display:flex;flex-direction:column;gap:5px;width:100%}
+.sol2-type-row{display:flex;align-items:baseline;gap:12px}
+.sol2-type-spec{font-size:9px;letter-spacing:0.08em;color:#bbb;font-family:'Courier New',monospace;white-space:nowrap;flex-shrink:0;width:80px}
+.sol2-type-preview{font-family:'Manrope',sans-serif;color:#263238;line-height:1}
+
+/* Mode chips */
+.sol2-modes{display:flex;gap:8px}
+.sol2-mode{
+  flex:1;height:40px;border-radius:8px;
+  display:flex;align-items:center;padding:0 14px;gap:8px;
+}
+.sol2-mode-dot{width:8px;height:8px;border-radius:50%;background:#1F3AF7;flex-shrink:0}
+.sol2-mode-bar{height:6px;flex:1;border-radius:3px}
+.sol2-mode-dk{background:#111;border:1px solid rgba(255,255,255,0.08)}
+.sol2-mode-dk .sol2-mode-bar{background:rgba(255,255,255,0.15)}
+.sol2-mode-lt{background:#fff;border:1px solid rgba(0,0,0,0.09)}
+.sol2-mode-lt .sol2-mode-bar{background:rgba(38,50,56,0.12)}
+
+/* ── VISUAL 2: High-demand components — annotated TEJO screen ── */
+.sol2-screen-annotated{
+  width:100%;height:100%;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:36px;
+}
+.sol2-screen-wrap{
+  width:100%;border-radius:10px;overflow:hidden;
+  box-shadow:0 16px 64px rgba(0,0,0,0.15),0 0 0 1px rgba(0,0,0,0.06);
+  background:#0e0e0e;position:relative;
+}
+.sol2-screen-chrome{
+  height:24px;background:#1e1e1e;display:flex;align-items:center;
+  padding:0 10px;gap:4px;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.sol2-chrome-dot{width:7px;height:7px;border-radius:50%}
+
+/* Annotation callouts */
+.sol2-callout{
+  position:absolute;
+  display:flex;align-items:center;gap:6px;
+  pointer-events:none;z-index:10;
+  animation:sol2Float 3s ease-in-out infinite;
+}
+@keyframes sol2Float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+.sol2-callout:nth-child(2){animation-delay:.6s}
+.sol2-callout:nth-child(3){animation-delay:1.2s}
+.sol2-callout:nth-child(4){animation-delay:1.8s}
+.sol2-callout-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(135deg,#B000F7,#1F3AF7);
+  box-shadow:0 0 0 3px rgba(176,0,247,0.2);
+  flex-shrink:0;
+}
+.sol2-callout-line{width:24px;height:1px;background:linear-gradient(90deg,rgba(176,0,247,0.5),transparent)}
+.sol2-callout-badge{
+  background:#fff;border:1px solid rgba(0,0,0,0.1);
+  border-radius:6px;padding:4px 9px;
+  font-size:9.5px;font-weight:700;color:#111;
+  white-space:nowrap;font-family:'Manrope',sans-serif;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ── VISUAL 3: Documentation — component spec card ── */
+.sol2-doc-canvas{
+  width:100%;padding:40px;display:flex;flex-direction:column;gap:12px;
+}
+.sol2-doc-card{
+  background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,0.07),0 6px 20px rgba(0,0,0,0.05);
+  border:1px solid rgba(0,0,0,0.07);
+}
+.sol2-doc-topbar{
+  height:36px;background:rgba(31,58,247,0.04);
+  border-bottom:1px solid rgba(0,0,0,0.07);
+  display:flex;align-items:center;padding:0 16px;gap:10px;
+}
+.sol2-doc-topbar-tag{
+  font-size:9px;letter-spacing:0.14em;text-transform:uppercase;
+  font-weight:700;color:#1F3AF7;background:rgba(31,58,247,0.08);
+  padding:3px 9px;border-radius:100px;
+}
+.sol2-doc-topbar-name{font-size:12px;font-weight:700;color:#263238;flex:1}
+.sol2-doc-topbar-date{font-size:9px;color:#bbb;font-family:'Courier New',monospace}
+.sol2-doc-body{display:grid;grid-template-columns:1fr 1.2fr;min-height:120px}
+.sol2-doc-spec{padding:14px 16px;border-right:1px solid rgba(0,0,0,0.06)}
+.sol2-doc-spec-hd{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#bbb;font-weight:600;margin-bottom:8px;font-family:'Courier New',monospace}
+.sol2-prop-row{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.sol2-prop-key{font-size:10px;color:#888;width:58px;flex-shrink:0;font-family:'Courier New',monospace}
+.sol2-prop-val{font-size:10px;font-weight:600;color:#263238;background:rgba(38,50,56,0.05);padding:2px 7px;border-radius:4px;font-family:'Courier New',monospace}
+.sol2-doc-anatomy{padding:14px 16px}
+.sol2-anat-hd{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#bbb;font-weight:600;margin-bottom:8px;font-family:'Courier New',monospace}
+.sol2-anat-item{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.sol2-anat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sol2-anat-dot-a{background:#1F3AF7}
+.sol2-anat-dot-b{background:#B000F7}
+.sol2-anat-dot-c{background:#546e7a}
+.sol2-anat-dot-d{background:#263238}
+.sol2-anat-label{font-size:10px;color:#546e7a;font-family:'Courier New',monospace}
+
+/* States row */
+.sol2-doc-states{
+  padding:12px 16px;border-top:1px solid rgba(0,0,0,0.06);
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+}
+.sol2-state{
+  font-size:9px;padding:3px 8px;border-radius:100px;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;font-family:'Manrope',sans-serif;
+}
+.sol2-state-enabled{background:rgba(31,58,247,0.1);color:#1F3AF7;border:1px solid rgba(31,58,247,0.2)}
+.sol2-state-hover{background:rgba(38,50,56,0.08);color:#546e7a;border:1px solid rgba(38,50,56,0.15)}
+.sol2-state-focus{background:rgba(176,0,247,0.08);color:#B000F7;border:1px solid rgba(176,0,247,0.2)}
+.sol2-state-disabled{background:rgba(0,0,0,0.04);color:#bbb;border:1px solid rgba(0,0,0,0.08)}
+
+/* Responsive */
+@media(max-width:900px){
+  .sol2-decision{grid-template-columns:1fr}
+  .sol2-decision:nth-child(even) .sol2-text,.sol2-decision:nth-child(even) .sol2-visual{order:unset}
+  .sol2-header{padding:0 28px 56px}
+  .sol2-text{padding:48px 28px}
+}
+
+/* ═══════════════════════════════════════════════
+   LIGHT MODE OVERRIDE
+   Modern, editorial, premium light design
+═══════════════════════════════════════════════ */
+
+/* Reset body */
+body{background:#F4F3EF;color:#1a1a1a}
+
+/* ── LIGHT MODE TOKENS ── */
+:root{
+  --ink:#F4F3EF; --ink2:#ECEAE4; --ink3:#E4E2DB;
+  --card:#FFFFFF; --card2:#F9F8F5;
+  --b1:rgba(0,0,0,0.07); --b2:rgba(0,0,0,0.13);
+  --t1:#111111; --t2:#555550; --t3:#999990;
+  --blue:#1F3AF7; --violet:#B000F7; --pink:#F317B0;
+  --g1:linear-gradient(135deg,#B000F7,#1F3AF7);
+  --g2:linear-gradient(92deg,#B000F7 20%,#1F3AF7 100%);
+  --tejo-appbar:linear-gradient(92deg,#404040 0%,#323232 100%);
+  --tejo-menu:#323232;
+  --tejo-primary:#1F3AF7;
+  --tejo-cta:linear-gradient(92deg,#B000F7 25%,#1F3AF7 104%);
+  --tejo-text:#263238;
+  --tejo-text2:#546e7a;
+  --tejo-divider:rgba(38,50,56,0.12);
+}
+
+/* ── HERO LIGHT ── */
+.hero{background:#F4F3EF}
+.hero::before{
+  background-image:radial-gradient(rgba(0,0,0,0.07) 1px,transparent 1px);
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 20%,transparent 100%);
+}
+.o1{background:rgba(31,58,247,0.10)}
+.o2{background:rgba(176,0,247,0.07)}
+.o3{background:rgba(243,23,176,0.05)}
+.orb{filter:blur(130px)}
+
+.chip{border-color:rgba(0,0,0,0.15);background:rgba(0,0,0,0.04);color:var(--t3)}
+.hero-tagline{color:var(--t2)}
+.hero-stats{border-color:rgba(0,0,0,0.1)}
+.hs{background:rgba(0,0,0,0.03)}
+.hs span{color:var(--t3)}
+.hfl{background:rgba(0,0,0,0.1)}
+.hft{color:var(--t3)}
+
+/* ── CHALLENGE LIGHT ── */
+.chal{background:#ECEAE4}
+.ch-grid{border-color:rgba(0,0,0,0.08)}
+.ch-l{background:#E4E2DB;border-right-color:rgba(0,0,0,0.08)}
+.ch-q{background:rgba(31,58,247,0.05)}
+.ch-q p{color:rgba(17,17,17,0.78)}
+.ch-r p{color:var(--t2)}
+
+/* ── PROCESS LIGHT ── */
+.proc{background:#F4F3EF}
+.pc{background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04)}
+.pc:hover{background:#FAFAF8;box-shadow:0 4px 20px rgba(0,0,0,0.1),0 8px 32px rgba(0,0,0,0.06)}
+.pct{color:#111}
+.pcb{color:var(--t2)}
+.pcn{color:var(--t3)}
+
+/* ── SCREENS SECTION LIGHT ── */
+.screens-sec{background:#ECEAE4}
+.float-card{background:rgba(255,255,255,0.95);border-color:rgba(0,0,0,0.1);box-shadow:0 20px 60px rgba(0,0,0,0.12)}
+.fc-sub{color:rgba(17,17,17,0.45)}
+.fc-name{color:#111}
+.fpill{border-color:rgba(0,0,0,0.12);color:#444;background:rgba(0,0,0,0.04)}
+.fpill.on{background:rgba(31,58,247,0.08);border-color:rgba(31,58,247,0.3);color:var(--blue)}
+.s-item{box-shadow:0 12px 40px rgba(0,0,0,0.12),0 0 0 1px rgba(0,0,0,0.06)}
+
+/* ── ANATOMY CARDS LIGHT ── */
+.comp-sec{background:#F4F3EF}
+.anat-card{background:#FFFFFF;border-color:rgba(0,0,0,0.08);box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+.anat-card:hover{border-color:rgba(0,0,0,0.16)}
+.ac-name{color:#111}
+.ac-desc{color:var(--t2)}
+.ac-prop{border-color:rgba(0,0,0,0.1);color:var(--t3);background:rgba(0,0,0,0.03)}
+.mini-sf{box-shadow:0 4px 16px rgba(0,0,0,0.1),0 0 0 1px rgba(0,0,0,0.06)}
+.mini-sc{background:#f0f0ee}
+
+/* ── SOLUTION LIGHT ── */
+.sol-sec{background:#ECEAE4}
+.sb{border-color:rgba(0,0,0,0.08)}
+.sb:hover{border-color:rgba(0,0,0,0.16)}
+.st{background:#FFFFFF}
+.stn{color:var(--t3)}
+.stt{color:#111}
+.stb{color:var(--t2)}
+.sv{background:#F0EEE8}
+
+/* Token vis light */
+.tvl{color:var(--t3)}
+.tvna{color:var(--t3)}
+.tvsp{background:rgba(31,58,247,0.12);border-color:rgba(31,58,247,0.22)}
+
+/* ── RESULTS LIGHT ── */
+.res-sec{background:#F4F3EF}
+.rb1{background:rgba(31,58,247,0.07)}
+.rb2{background:rgba(176,0,247,0.05)}
+.met{background:#FFFFFF;border-color:rgba(0,0,0,0.08);box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+.met:hover{border-color:rgba(0,0,0,0.16)}
+.md{color:var(--t2)}
+.rnat .rn{background:#FFFFFF;border-color:rgba(0,0,0,0.08)}
+.rn p{color:var(--t2)}
+.rn p strong{color:#111}
+
+/* ── LEARNINGS LIGHT ── */
+.learn-sec{background:#ECEAE4}
+.lc{background:#FFFFFF;border-color:rgba(0,0,0,0.08);box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.lc:hover{background:#FAFAF8;border-color:rgba(0,0,0,0.16)}
+.lt{color:#111}
+.lbd{color:var(--t2)}
+.ln{color:var(--t3)}
+
+/* ── FOOTER LIGHT ── */
+.foot{background:#F4F3EF;border-top-color:rgba(0,0,0,0.1)}
+.fname{color:#111}
+.fmeta{color:var(--t3)}
+.fpill-footer{border-color:rgba(0,0,0,0.15);color:#555}
+
+
+/* ── SOL2 LIGHT OVERRIDES ── */
+.sol2-sec{background:#F4F3EF}
+.sol2-decision{border-top-color:rgba(0,0,0,0.09)}
+.sol2-text{background:#F4F3EF}
+.sol2-decision:nth-child(even) .sol2-text{background:#ECEAE4}
+.sol2-decision:nth-child(even) .sol2-visual{background:#F4F3EF}
+.sol2-visual{background:#ECEAE4}
+
+/* ── SECTION LABELS LIGHT ── */
+.slbl .sn{color:var(--t3)}
+
+/* ── SCROLL LABEL LIGHT ── */
+.hero-foot .hft{color:var(--t3)}
+
+/* ── GRADIENT TEXT stays same (already gradient) ── */
+
+/* ── ITALIC GRADIENT TITLES ── */
+/* All .gt (gradient text) spans get italic style */
+.gt{
+  font-style:italic;
+  background:var(--g2);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+}
+
+/* Hero title row2 */
+.hero-title .row2{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-weight:700;
+}
+
+/* Section h2 gradient spans */
+.sh2 .gt, .comp-h2 .gt, .sol-h2 .gt{
+  font-style:italic;
+  font-family:'Playfair Display',serif;
+}
+
+/* ch-h2 italic em already set */
+.ch-h2 em{font-family:'Playfair Display',serif;font-weight:700}
+
+/* Process header */
+.proc-hdr h2 .gt,
+.rh .sh2 .gt,
+.learn-sec .sh2 .gt{
+  font-style:italic;
+  font-family:'Playfair Display',serif;
+}
+
+/* Parallax gradient dots for light */
+.parallax-stage{background:transparent}
+
+/* Strip items light */
+.tmpl-section{background:#ECEAE4}
+
+/* Utility */
+.text-\[16px\]{font-size:16px}
+
+</style>
+<style type="text/css"><br>  #alert-component {<br>      position: fixed;<br>      top: 15px;<br>      right: 15px;<br>      z-index: 99999999999999;<br>      display: flex;<br>      flex-direction: column;<br>      justify-content: flex-start;<br>      align-items: flex-end;<br>  }<br><br>  .alert_container {<br>      background-color: #F5F5F5;<br>      padding: 15px;<br>      border-radius: 5px;<br>      border: 1px solid lightgrey;<br>      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);<br>      max-width: 350px;<br>      margin-bottom: 15px;<br>  }<br><br>  .alert_header {<br>      display: flex;<br>      flex-direction: row;<br>      align-items: center;<br>  }<br><br>  .alert_title_text {<br>      display: flex;<br>      flex-direction: row;<br>      align-items: center;<br>      gap: 4px;<br>  }<br><br>  .alert_title_icon {<br>      margin: 0;<br>      margin-right: 5px;<br>  }<br><br>  .alert_title_text h6 {<br>      margin: 0;<br>      padding: 0;<br>      font-size: 1.6rem;<br>      line-height: normal;<br>      color: black;<br>  }<br><br>  .alert_body {<br>      margin-top: 15px;<br>  }<br><br>  .alert_button {<br>      background: none;<br>      border: 2px solid #1E88E5;<br>      border-radius: 5px;<br>      padding: 5px 15px;<br>      margin-right: 16px;<br>      color: #1E88E5;<br>      font-weight: bold;<br>  }<br><br>  .dismiss_button {<br>      background: none;<br>      border: none;<br>      padding: 5px 15px;<br>      color: #161616;<br>      font-weight: bold;<br>  }<br></style><style type="text/css">
+            .jcpwm-preloader {
+                transform: translateX(0px) !important;
+            }
+        </style></head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="hero-inner">
+    <div class="chip"><div class="chip-dot"></div>Case Study &nbsp;·&nbsp; Design System &nbsp;·&nbsp; Legal Tech</div>
+    <h1 class="hero-title">
+      TEJO<br>
+      <span class="row2">Design</span>
+      System
+    </h1>
+    <div class="hero-bot">
+      <p class="hero-tagline">From MUI dependency to a design language that enterprise law firms can rely on. A 4-month normalization effort that gave a legal SaaS its own visual identity — and a shared language between design and development.</p>
+      <div class="hero-stats">
+        <div class="hs"><strong class="gt">4 mo.</strong><span>Normalization</span></div>
+        <div class="hs"><strong class="gt">100+</strong><span>Components</span></div>
+        <div class="hs"><strong class="gt">B2B</strong><span>Legal SaaS</span></div>
+        <div class="hs"><strong class="gt">Live</strong><span>Active System</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="hfl"></div><span class="hft">Scroll to explore</span><div class="hfl"></div>
+  </div>
+</section>
+
+<!-- ═══ CHALLENGE ═══ -->
+<section class="sec chal">
+  <div class="wrap">
+    <div class="slbl rev"><span class="sn">01</span><span class="sd"></span><span class="sm">The Challenge</span></div>
+    <div class="ch-grid rev">
+      <div class="ch-l">
+        <h2 class="ch-h2">A product that<br>needed its<br><em>own voice.</em></h2>
+        <div class="ch-q"><p>"The real challenge was clear: take ownership of the system. Build something that truly belonged to the product — and to the teams building it."</p></div>
+      </div>
+      <div class="ch-r">
+        <p>Big law firms run on precision. Every case, every document, every deadline exists inside a web of interconnected workflows — and the software supporting those workflows needs to feel just as deliberate.</p>
+        <p>From the beginning, the product needed to achieve something beyond aesthetics: a genuine consistency across every interface element, and a solid bridge between design and development.</p>
+        <p>The product was built on top of MUI — a powerful library, but ultimately someone else's system. Every design decision was made in someone else's vocabulary, and the product's identity was slowly getting lost in translation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section class="sec proc">
+  <div class="wrap">
+    <div class="slbl rev"><span class="sn">02</span><span class="sd"></span><span class="sm">Design Process</span></div>
+    <div class="proc-hdr rev">
+      <h2 class="sh2">Five phases.<br><span class="gt">One language.</span></h2>
+      <p style="font-size:15px;line-height:1.8;color:var(--t2)">A structured approach that moved from inventory to living system — without breaking a single production screen.</p>
+    </div>
+    <div class="proc-row">
+      <div class="pc rev"><div class="pcn">01</div><div class="pca"></div><div class="pct">Audit &amp; Inventory</div><p class="pcb">Mapped every MUI component in use — classifying atoms, molecules, and organisms via Atomic Design. Usage frequency drove prioritization.</p></div>
+      <div class="pc rev d1"><div class="pcn">02</div><div class="pca"></div><div class="pct">Foundations First</div><p class="pcb">Established the full token system — semantic colors, spacing, typography, elevation, and full dark mode — before touching a single component.</p></div>
+      <div class="pc rev d2"><div class="pcn">03</div><div class="pca"></div><div class="pct">MUI-Free Builds</div><p class="pcb">Every component rebuilt from scratch with zero MUI dependencies. Reusing existing instances risked breaking production screens already shipped.</p></div>
+      <div class="pc rev d2"><div class="pcn">04</div><div class="pca"></div><div class="pct">Documentation as Deliverable</div><p class="pcb">Anatomy, usage guidelines, behavioral rules, interaction docs. A component wasn't done until anyone could use it without asking anyone else.</p></div>
+      <div class="pc rev d3"><div class="pcn">05</div><div class="pca"></div><div class="pct">Navigating Figma's Evolution</div><p class="pcb">When Figma released Slots, we chose the harder path — rebuild key components cleanly from scratch using the new standard. The right call.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEMPLATES SECTION — CINEMATIC STICKY SCROLL ═══ -->
+<section class="tmpl-section">
+  <div class="tmpl-header rev">
+    <div class="tmpl-eyebrow">
+      <span class="sn">03</span>
+      <span class="sd"></span>
+      <span class="sm">The System in Action</span>
+    </div>
+    <h2 class="tmpl-h2">Templates built for<br><em>every workflow.</em></h2>
+  </div>
+
+  <!-- Scroll track: 500vh gives us room for 4 templates + intro -->
+  <div class="tmpl-scroll-track" id="tmplTrack">
+    <div class="tmpl-sticky" id="tmplSticky">
+
+      <!-- LEFT PANEL -->
+      <div class="tmpl-left">
+        <div class="tmpl-left-bar"></div>
+        <!-- Vertical progress bar -->
+        <div class="tmpl-progress-track">
+          <div class="tmpl-progress-fill" id="tmplProgress"></div>
+        </div>
+        <div class="tmpl-counter" id="tmplCounter">01</div>
+        <div class="tmpl-name" id="tmplName" style="transition: opacity 0.28s, transform 0.28s;">Main Page</div>
+        <div class="tmpl-desc text-[16px]" id="tmplDesc" style="transition: opacity 0.28s, transform 0.28s;">The foundational layout: AppBar + AppMenu + collapsed ContextPanel + DataGrid. Every Neostella session starts here.</div>
+        <div class="tmpl-pills" id="tmplPills" style="transition: opacity 0.28s, transform 0.28s;">
+          <span class="tmpl-pill active">AppBar</span>
+          <span class="tmpl-pill active">AppMenu</span>
+          <span class="tmpl-pill active">ContextPanel</span>
+          <span class="tmpl-pill active">DataGrid</span>
+          <span class="tmpl-pill">FiltersBar</span>
+          <span class="tmpl-pill">Backdrop</span>
+          <span class="tmpl-pill">Drawer</span>
+        </div>
+        <!-- Scroll hint (fades after first transition) -->
+        <div class="tmpl-scroll-hint" id="tmplHint">
+          <div class="tmpl-hint-icon"><div class="tmpl-hint-wheel"></div></div>
+          <div class="tmpl-hint-txt">Scroll to<br>explore</div>
+        </div>
+        <div class="tmpl-dots" id="tmplDots">
+          <div class="tmpl-dot active" data-idx="0"></div>
+          <div class="tmpl-dot" data-idx="1"></div>
+          <div class="tmpl-dot" data-idx="2"></div>
+          <div class="tmpl-dot" data-idx="3"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="tmpl-right">
+        <!-- Step badge -->
+        <div class="tmpl-step-badge">
+          <span class="tmpl-step-num" id="tmplStepNum">01</span>
+          <div class="tmpl-step-sep"></div>
+          <span class="tmpl-step-total">04</span>
+        </div>
+        <!-- Synopsis overlay (bottom) -->
+        <div class="tmpl-synopsis" id="tmplSynopsis">
+          <div class="tmpl-synopsis-label">Why it matters</div>
+          <div class="tmpl-synopsis-text" id="tmplSynopsisText" style="transition: opacity 0.28s, transform 0.28s;">
+            <strong>The entry point to every case.</strong> The compact toolbar — <em>no labels, icons only</em> — keeps the DataGrid uncluttered so law firm staff can process hundreds of records without visual fatigue.
+          </div>
+        </div>
+        <!-- ── SLIDE 0: Main Page ── -->
+        <div class="tmpl-slide active" id="tmplSlide0">
+          <div class="tmpl-browser">
+            <div class="tmpl-chrome">
+              <div class="t-chrome-dot t-chrome-r"></div>
+              <div class="t-chrome-dot t-chrome-y"></div>
+              <div class="t-chrome-dot t-chrome-g"></div>
+              <div class="tmpl-chrome-url">
+                <div class="tmpl-chrome-url-dot"></div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace">app.neostella.io/cases</div>
+              </div>
+            </div>
+            <!-- TEJO Main Page: AppBar + AppMenu + collapsed ctx + main -->
+            <div style="display:flex;flex-direction:column;height:440px">
+              <div class="ts-app">
+                <div class="ts-logo"><div class="ts-logo-mark"></div><div class="ts-logo-txt"></div></div>
+                <div class="ts-search"><div class="ts-search-ic"></div><div class="ts-search-bar"></div></div>
+                <div class="ts-appactions">
+                  <div class="ts-company"><div class="ts-co-txt"></div><div class="ts-co-arr"></div></div>
+                  <div class="ts-icon"></div><div class="ts-icon"></div><div class="ts-icon"></div><div class="ts-icon"></div><div class="ts-icon"></div>
+                </div>
+              </div>
+              <div class="ts-body">
+                <div class="ts-menu">
+                  <div class="ts-menu-hdr"><span class="ts-menu-prod">Cases</span><div class="ts-menu-col"></div></div>
+                  <div class="ts-menu-items">
+                    <div class="ts-mi on"><div class="ts-mi-ic"></div>Today</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Activity</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Notes</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Communication</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Tasks</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Contacts</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Documents</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Calendar</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Projects</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Insights</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Reports</div>
+                  </div>
+                  <div class="ts-menu-foot"><div class="ts-settings"></div></div>
+                </div>
+                <!-- Collapsed ContextPanel -->
+                <div class="ts-ctx-col">
+                  <div class="ts-ctx-col-ic a"></div>
+                  <div class="ts-ctx-col-ic"></div>
+                  <div class="ts-ctx-col-ic"></div>
+                </div>
+                <div class="ts-main">
+                  <div class="ts-tabs">
+                    <div class="ts-tab a">CASES</div><div class="ts-tab">TASKS</div><div class="ts-tab">DOCS</div><div class="ts-tab">CALENDAR</div><div class="ts-tab" style="padding:0 6px">···</div>
+                    <div class="ts-actions-row"><div class="ts-btn-outline"><div class="ts-btn-outline-bar"></div></div><div class="ts-btn-cta"><div class="ts-btn-cta-bar"></div></div></div>
+                  </div>
+                  <div class="ts-toolbar"><div class="ts-tb-ic"><div class="ts-tb-ic-inner"></div></div><div class="ts-tb-ic"><div class="ts-tb-ic-inner"></div></div><div class="ts-tb-ic"><div class="ts-tb-ic-inner"></div></div><div class="ts-tb-ic"><div class="ts-tb-ic-inner"></div></div></div>
+                  <div class="ts-grid-hdr">
+                    <div class="ts-grid-check"><div class="ts-grid-cb"></div></div>
+                    <div class="ts-grid-cell"><div class="ts-grid-cell-bar"></div></div>
+                    <div class="ts-grid-cell"><div class="ts-grid-cell-bar" style="width:55%"></div></div>
+                    <div class="ts-grid-cell"><div class="ts-grid-cell-bar" style="width:72%"></div></div>
+                    <div class="ts-grid-cell"><div class="ts-grid-cell-bar" style="width:48%"></div></div>
+                  </div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:88%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:65%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:90%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:55%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:62%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:88%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:50%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:78%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:95%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:42%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:77%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:60%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:72%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:58%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:84%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:45%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:55%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:92%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:38%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:70%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:80%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:50%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:65%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:88%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:44%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:76%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:92%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:52%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:68%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:84%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:46%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:73%"></div></div></div>
+                  <div class="ts-grid-footer"><div class="ts-grid-footer-txt" style="width:80px"></div><div class="ts-grid-footer-txt" style="width:60px"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 1: Grid View + Filters ── -->
+        <div class="tmpl-slide" id="tmplSlide1">
+          <div class="tmpl-browser">
+            <div class="tmpl-chrome">
+              <div class="t-chrome-dot t-chrome-r"></div>
+              <div class="t-chrome-dot t-chrome-y"></div>
+              <div class="t-chrome-dot t-chrome-g"></div>
+              <div class="tmpl-chrome-url">
+                <div class="tmpl-chrome-url-dot"></div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace">app.neostella.io/cases?view=grid</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;height:440px">
+              <div class="ts-app">
+                <div class="ts-logo"><div class="ts-logo-mark"></div><div class="ts-logo-txt"></div></div>
+                <div class="ts-search"><div class="ts-search-ic"></div><div class="ts-search-bar"></div></div>
+                <div class="ts-appactions">
+                  <div class="ts-company"><div class="ts-co-txt"></div><div class="ts-co-arr"></div></div>
+                  <div class="ts-icon"></div><div class="ts-icon"></div><div class="ts-icon"></div>
+                </div>
+              </div>
+              <div class="ts-body">
+                <div class="ts-menu">
+                  <div class="ts-menu-hdr"><span class="ts-menu-prod">Cases</span></div>
+                  <div class="ts-menu-items">
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Today</div>
+                    <div class="ts-mi on"><div class="ts-mi-ic"></div>Cases</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Tasks</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Contacts</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Documents</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Calendar</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Projects</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Insights</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Reports</div>
+                  </div>
+                  <div class="ts-menu-foot"><div class="ts-settings"></div></div>
+                </div>
+                <!-- Expanded ContextPanel with filters -->
+                <div class="ts-ctx">
+                  <div class="ts-ctx-hdr"><div class="ts-ctx-title"></div><div class="ts-ctx-tog"></div></div>
+                  <div style="padding:5px 8px;border-bottom:1px solid rgba(38,50,56,0.1);flex-shrink:0">
+                    <div style="height:18px;border:1px solid rgba(38,50,56,0.12);border-radius:3px;background:rgba(38,50,56,0.02);display:flex;align-items:center;padding:0 5px;gap:3px">
+                      <div style="width:7px;height:7px;border-radius:50%;border:1px solid rgba(38,50,56,0.25)"></div>
+                      <div style="height:4px;flex:1;background:rgba(38,50,56,0.12);border-radius:2px"></div>
+                    </div>
+                  </div>
+                  <div class="ts-ctx-items">
+                    <div style="height:5px;background:rgba(38,50,56,0.4);border-radius:2px;width:62%;margin-bottom:3px"></div>
+                    <div class="ts-ctx-i a"></div><div class="ts-ctx-i"></div><div class="ts-ctx-i" style="width:73%"></div>
+                    <div style="height:1px;background:rgba(38,50,56,0.08);margin:5px 0"></div>
+                    <div style="height:5px;background:rgba(38,50,56,0.4);border-radius:2px;width:48%;margin-bottom:3px"></div>
+                    <div class="ts-ctx-i"></div><div class="ts-ctx-i a" style="width:80%"></div><div class="ts-ctx-i"></div>
+                    <div style="height:1px;background:rgba(38,50,56,0.08);margin:5px 0"></div>
+                    <div style="height:5px;background:rgba(38,50,56,0.4);border-radius:2px;width:55%;margin-bottom:3px"></div>
+                    <div class="ts-ctx-i"></div><div class="ts-ctx-i" style="width:68%"></div>
+                  </div>
+                  <div class="ts-ctx-btn" style="margin:6px 8px"></div>
+                </div>
+                <div class="ts-main">
+                  <div class="ts-tabs">
+                    <div class="ts-tab a">ALL CASES</div><div class="ts-tab">OPEN</div><div class="ts-tab">CLOSED</div><div class="ts-tab" style="padding:0 6px">···</div>
+                    <div class="ts-actions-row"><div class="ts-btn-outline"><div class="ts-btn-outline-bar"></div></div><div class="ts-btn-cta"><div class="ts-btn-cta-bar"></div></div></div>
+                  </div>
+                  <!-- Filters bar -->
+                  <div class="ts-filters">
+                    <div class="ts-chip"><div class="ts-chip-lbl" style="width:32px"></div><div class="ts-chip-x"></div></div>
+                    <div class="ts-chip"><div class="ts-chip-lbl" style="width:24px"></div><div class="ts-chip-x"></div></div>
+                    <div class="ts-chip"><div class="ts-chip-lbl" style="width:40px"></div><div class="ts-chip-x"></div></div>
+                  </div>
+                  <div class="ts-toolbar"><div class="ts-tb-ic"><div class="ts-tb-ic-inner"></div></div><div class="ts-tb-ic"><div class="ts-tb-ic-inner"></div></div><div class="ts-tb-ic"><div class="ts-tb-ic-inner"></div></div></div>
+                  <div class="ts-grid-hdr">
+                    <div class="ts-grid-check"><div class="ts-grid-cb"></div></div>
+                    <div class="ts-grid-cell"><div class="ts-grid-cell-bar"></div></div>
+                    <div class="ts-grid-cell"><div class="ts-grid-cell-bar" style="width:60%"></div></div>
+                    <div class="ts-grid-cell"><div class="ts-grid-cell-bar" style="width:45%"></div></div>
+                  </div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:90%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:60%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:75%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:68%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:85%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:52%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:55%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:70%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:88%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:82%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:48%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:66%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:72%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:92%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:40%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:48%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:65%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:80%"></div></div></div>
+                  <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:95%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:55%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:72%"></div></div></div>
+                  <div class="ts-grid-footer"><div class="ts-grid-footer-txt" style="width:75px"></div><div class="ts-grid-footer-txt" style="width:55px"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 2: Drawer (3 Columns) ── -->
+        <div class="tmpl-slide" id="tmplSlide2">
+          <div class="tmpl-browser">
+            <div class="tmpl-chrome">
+              <div class="t-chrome-dot t-chrome-r"></div>
+              <div class="t-chrome-dot t-chrome-y"></div>
+              <div class="t-chrome-dot t-chrome-g"></div>
+              <div class="tmpl-chrome-url">
+                <div class="tmpl-chrome-url-dot"></div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace">app.neostella.io/cases/new</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;height:440px">
+              <div class="ts-app">
+                <div class="ts-logo"><div class="ts-logo-mark"></div><div class="ts-logo-txt"></div></div>
+                <div class="ts-search"><div class="ts-search-ic"></div><div class="ts-search-bar"></div></div>
+                <div class="ts-appactions"><div class="ts-company"><div class="ts-co-txt"></div><div class="ts-co-arr"></div></div><div class="ts-icon"></div><div class="ts-icon"></div></div>
+              </div>
+              <div style="display:flex;flex:1;overflow:hidden;position:relative">
+                <div class="ts-menu">
+                  <div class="ts-menu-hdr"><span class="ts-menu-prod">Cases</span></div>
+                  <div class="ts-menu-items">
+                    <div class="ts-mi on"><div class="ts-mi-ic"></div>Today</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Activity</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Notes</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Tasks</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Documents</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Calendar</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Projects</div>
+                  </div>
+                </div>
+                <!-- Backdrop -->
+                <div class="ts-backdrop" style="flex:1"></div>
+                <!-- Drawer -->
+                <div class="ts-drawer">
+                  <div class="ts-drawer-hdr">
+                    <span class="ts-drawer-title">New Case</span>
+                    <div class="ts-drawer-x"></div>
+                  </div>
+                  <div class="ts-drawer-body">
+                    <div class="ts-drawer-field"><div class="ts-drawer-field-bar"></div></div>
+                    <div class="ts-drawer-field"><div class="ts-drawer-field-bar" style="width:65%"></div></div>
+                    <div class="ts-drawer-field"><div class="ts-drawer-field-bar" style="width:80%"></div></div>
+                    <div style="margin-top:4px">
+                      <div class="ts-drawer-section-hd"></div>
+                      <div class="ts-drawer-sub"></div>
+                      <div class="ts-drawer-sub" style="width:88%"></div>
+                      <div class="ts-drawer-sub" style="width:70%"></div>
+                    </div>
+                    <div style="margin-top:4px">
+                      <div class="ts-drawer-section-hd"></div>
+                      <div class="ts-drawer-field"><div class="ts-drawer-field-bar"></div></div>
+                      <div class="ts-drawer-field" style="margin-top:6px"><div class="ts-drawer-field-bar" style="width:72%"></div></div>
+                    </div>
+                  </div>
+                  <div class="ts-drawer-foot">
+                    <span class="ts-cancel">CANCEL</span>
+                    <div class="ts-action-btn"><div class="ts-action-btn-bar"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 3: 2nd Level Page ── -->
+        <div class="tmpl-slide" id="tmplSlide3">
+          <div class="tmpl-browser">
+            <div class="tmpl-chrome">
+              <div class="t-chrome-dot t-chrome-r"></div>
+              <div class="t-chrome-dot t-chrome-y"></div>
+              <div class="t-chrome-dot t-chrome-g"></div>
+              <div class="tmpl-chrome-url">
+                <div class="tmpl-chrome-url-dot"></div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace">app.neostella.io/cases/CR-2841</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;height:440px">
+              <div class="ts-app">
+                <div class="ts-logo"><div class="ts-logo-mark"></div><div class="ts-logo-txt"></div></div>
+                <div class="ts-search"><div class="ts-search-ic"></div><div class="ts-search-bar"></div></div>
+                <div class="ts-appactions"><div class="ts-company"><div class="ts-co-txt"></div><div class="ts-co-arr"></div></div><div class="ts-icon"></div><div class="ts-icon"></div><div class="ts-icon"></div></div>
+              </div>
+              <div class="ts-body">
+                <div class="ts-menu">
+                  <div class="ts-menu-hdr"><span class="ts-menu-prod">Cases</span></div>
+                  <div class="ts-menu-items">
+                    <div class="ts-mi on"><div class="ts-mi-ic"></div>Cases</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Tasks</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Contacts</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Documents</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Calendar</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Projects</div>
+                    <div class="ts-mi"><div class="ts-mi-ic"></div>Reports</div>
+                  </div>
+                  <div class="ts-menu-foot"><div class="ts-settings"></div></div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;background:#fff;overflow:hidden">
+                  <!-- 2nd-level page header -->
+                  <div class="ts-page-hdr">
+                    <div class="ts-back"></div>
+                    <div class="ts-page-info">
+                      <div class="ts-page-title"></div>
+                      <div class="ts-page-meta">
+                        <div class="ts-meta" style="width:38px"></div>
+                        <div class="ts-meta" style="width:28px"></div>
+                        <div class="ts-meta" style="width:46px"></div>
+                      </div>
+                    </div>
+                    <div class="ts-tags">
+                      <div class="ts-tag"><div class="ts-tag-bar"></div></div>
+                      <div class="ts-tag"><div class="ts-tag-bar" style="width:28px"></div></div>
+                      <div class="ts-tag"><div class="ts-tag-bar" style="width:18px"></div></div>
+                    </div>
+                  </div>
+                  <!-- Body: ContextPanel + content -->
+                  <div style="display:flex;flex:1;overflow:hidden">
+                    <div class="ts-ctx" style="width:92px">
+                      <div class="ts-ctx-hdr"><div class="ts-ctx-title" style="width:55px"></div></div>
+                      <div class="ts-ctx-items">
+                        <div class="ts-ctx-i a"></div>
+                        <div class="ts-ctx-i"></div>
+                        <div class="ts-ctx-i" style="width:70%"></div>
+                        <div class="ts-ctx-i"></div>
+                        <div style="height:1px;background:rgba(38,50,56,0.08);margin:4px 0"></div>
+                        <div class="ts-ctx-i"></div>
+                        <div class="ts-ctx-i" style="width:75%"></div>
+                        <div class="ts-ctx-i a" style="width:82%"></div>
+                        <div class="ts-ctx-i"></div>
+                      </div>
+                    </div>
+                    <div class="ts-main">
+                      <div class="ts-tabs">
+                        <div class="ts-tab a">OVERVIEW</div><div class="ts-tab">TASKS</div><div class="ts-tab">DOCS</div><div class="ts-tab">COMM</div>
+                        <div class="ts-actions-row"><div class="ts-btn-outline"><div class="ts-btn-outline-bar"></div></div><div class="ts-btn-cta"><div class="ts-btn-cta-bar"></div></div></div>
+                      </div>
+                      <div class="ts-filters">
+                        <div class="ts-chip"><div class="ts-chip-lbl" style="width:28px"></div><div class="ts-chip-x"></div></div>
+                        <div class="ts-chip"><div class="ts-chip-lbl" style="width:36px"></div><div class="ts-chip-x"></div></div>
+                      </div>
+                      <div class="ts-grid-hdr">
+                        <div class="ts-grid-check"><div class="ts-grid-cb"></div></div>
+                        <div class="ts-grid-cell"><div class="ts-grid-cell-bar"></div></div>
+                        <div class="ts-grid-cell"><div class="ts-grid-cell-bar" style="width:58%"></div></div>
+                        <div class="ts-grid-cell"><div class="ts-grid-cell-bar" style="width:42%"></div></div>
+                      </div>
+                      <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:85%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:62%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:78%"></div></div></div>
+                      <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:58%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:90%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:50%"></div></div></div>
+                      <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:92%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:44%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:66%"></div></div></div>
+                      <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:70%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:55%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:82%"></div></div></div>
+                      <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:46%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:78%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:60%"></div></div></div>
+                      <div class="ts-grid-row"><div class="ts-grid-check"><div class="ts-grid-cb"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:80%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:48%"></div></div><div class="ts-grid-cell"><div class="ts-grid-data" style="width:72%"></div></div></div>
+                      <div class="ts-grid-footer"><div class="ts-grid-footer-txt" style="width:70px"></div><div class="ts-grid-footer-txt" style="width:52px"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end tmpl-right -->
+    </div><!-- end tmpl-sticky -->
+  </div><!-- end tmpl-scroll-track -->
+</section>
+<!-- ── END TEMPLATES SECTION ── -->
+
+<!-- ═══ COMPONENT ANATOMY ═══ -->
+<section class="comp-sec">
+  <div class="wrap">
+    <div class="slbl rev"><span class="sn">04</span><span class="sd"></span><span class="sm">Component Anatomy</span></div>
+    <h2 class="comp-h2 rev">Every component.<br><span class="gt">Fully documented.</span></h2>
+
+    <div class="anat-row rev">
+      <div class="anat-card">
+        <div class="ac-tag">O/Navigation/AppBar</div>
+        <div class="ac-name">App Bar</div>
+        <div class="ac-desc">Global navigation bar present on every screen. Houses the Neostella logo, global search field, company selector, and 5 action icon buttons including the AI sparkle. Built as a Slot-enabled organism.</div>
+        <div class="ac-props"><span class="ac-prop">W: 1920px</span><span class="ac-prop">H: 64px</span><span class="ac-prop">Gradient: #404040 → #323232</span><span class="ac-prop">Status: Default</span></div>
+        <div class="mini-sf">
+          <div class="mini-sc"><div class="mini-cd" style="background:#ff5f57"></div><div class="mini-cd" style="background:#ffbd2e"></div><div class="mini-cd" style="background:#28c840"></div></div>
+          <div class="t-appbar" style="height:44px;border-radius:0">
+            <div class="t-logo"><div class="t-logo-mark"></div><div class="t-logo-text"></div></div>
+            <div class="t-search" style="max-width:240px"><div class="t-search-icon"></div><div class="t-search-text"></div></div>
+            <div class="t-appbar-actions">
+              <div class="t-company"><div class="t-company-text"></div><div class="t-company-arr"></div></div>
+              <div class="t-icon-btn t-sparkle"><div class="t-icon-inner"></div></div>
+              <div class="t-icon-btn"><div class="t-icon-inner"></div></div>
+              <div class="t-icon-btn"><div class="t-icon-inner"></div></div>
+              <div class="t-icon-btn"><div class="t-icon-inner"></div></div>
+              <div class="t-icon-btn"><div class="t-icon-inner"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anat-card">
+        <div class="ac-tag">O/Navigation/AppMenu</div>
+        <div class="ac-name">App Menu</div>
+        <div class="ac-desc">Left-side navigation drawer. Contains all 11 product sections with icon + label. Collapses to icon-only mode (58px). Dark background (#323232) for contrast against the white content area.</div>
+        <div class="ac-props"><span class="ac-prop">W: 316px</span><span class="ac-prop">H: 1016px</span><span class="ac-prop">BG: #323232</span><span class="ac-prop">Collapsed: 58px</span></div>
+        <div class="mini-sf">
+          <div class="mini-sc"><div class="mini-cd" style="background:#ff5f57"></div><div class="mini-cd" style="background:#ffbd2e"></div><div class="mini-cd" style="background:#28c840"></div></div>
+          <div style="display:flex;height:100px;overflow:hidden">
+            <div class="t-menu" style="width:140px">
+              <div class="t-menu-header"><span class="t-menu-product">Cases</span><div class="t-menu-collapse"></div></div>
+              <div class="t-menu-items">
+                <div class="t-menu-item active"><div style="width:10px;height:10px;background:rgba(255,255,255,0.25);border-radius:2px;flex-shrink:0"></div>Today</div>
+                <div class="t-menu-item"><div style="width:10px;height:10px;background:rgba(255,255,255,0.15);border-radius:2px;flex-shrink:0"></div>Activity</div>
+                <div class="t-menu-item"><div style="width:10px;height:10px;background:rgba(255,255,255,0.15);border-radius:2px;flex-shrink:0"></div>Notes</div>
+                <div class="t-menu-item"><div style="width:10px;height:10px;background:rgba(255,255,255,0.15);border-radius:2px;flex-shrink:0"></div>Communication</div>
+              </div>
+            </div>
+            <!-- Collapsed variant -->
+            <div style="width:40px;background:#2a2a2a;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:6px;border-left:1px solid rgba(255,255,255,0.04)">
+              <div style="font-size:8px;color:rgba(255,255,255,0.3);font-family:&#39;Courier New&#39;,monospace;letter-spacing:0.1em;text-transform:uppercase;writing-mode:horizontal-tb;margin-bottom:2px">icon</div>
+              <div style="width:20px;height:20px;border-radius:3px;background:rgba(255,255,255,0.12)"></div>
+              <div style="width:20px;height:20px;border-radius:3px;background:rgba(255,255,255,0.08)"></div>
+              <div style="width:20px;height:20px;border-radius:3px;background:rgba(255,255,255,0.08)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anat-row rev d1" style="margin-top:2px">
+      <div class="anat-card">
+        <div class="ac-tag">O/Content/ContextPanel</div>
+        <div class="ac-name">Context Panel</div>
+        <div class="ac-desc">Secondary panel between AppMenu and main content. Provides contextual filtering, tree-view navigation, and section-specific actions. Collapsed variant shows only icon buttons (58px).</div>
+        <div class="ac-props"><span class="ac-prop">W: 316px</span><span class="ac-prop">Collapsed: 58px</span><span class="ac-prop">Type: Filter / Nav</span><span class="ac-prop">Filters: True/False</span></div>
+        <div class="mini-sf">
+          <div class="mini-sc"><div class="mini-cd" style="background:#ff5f57"></div><div class="mini-cd" style="background:#ffbd2e"></div><div class="mini-cd" style="background:#28c840"></div></div>
+          <div style="display:flex;height:100px;background:#fff;overflow:hidden">
+            <!-- Expanded -->
+            <div class="t-ctx" style="width:130px">
+              <div class="t-ctx-header"><div class="t-ctx-title" style="width:80px"></div><div class="t-ctx-toggle"></div></div>
+              <div style="padding:5px 8px;border-bottom:1px solid var(--tejo-divider);flex-shrink:0"><div style="height:18px;border:1px solid var(--tejo-divider);border-radius:3px;display:flex;align-items:center;padding:0 5px;gap:3px"><div style="width:7px;height:7px;border-radius:50%;border:1px solid rgba(38,50,56,0.25)"></div><div style="height:4px;flex:1;background:rgba(38,50,56,0.12);border-radius:2px"></div></div></div>
+              <div class="t-ctx-items" style="gap:3px">
+                <div style="height:5px;background:rgba(38,50,56,0.4);border-radius:2px;width:65%;margin-bottom:2px"></div>
+                <div class="t-ctx-item act" style="height:4px"></div>
+                <div class="t-ctx-item" style="height:4px"></div>
+                <div class="t-ctx-item" style="height:4px;width:70%"></div>
+                <div style="height:1px;background:var(--tejo-divider);margin:3px 0"></div>
+                <div style="height:5px;background:rgba(38,50,56,0.4);border-radius:2px;width:50%;margin-bottom:2px"></div>
+                <div class="t-ctx-item" style="height:4px"></div>
+                <div class="t-ctx-item" style="height:4px;width:80%"></div>
+              </div>
+              <div class="t-ctx-btn" style="margin:4px 6px;height:18px"><div class="t-ctx-btn-txt" style="width:44px"></div></div>
+            </div>
+            <!-- Collapsed variant -->
+            <div style="width:36px;background:#fff;border-left:1px solid var(--tejo-divider);padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:5px">
+              <div style="font-size:7px;color:rgba(38,50,56,0.3);letter-spacing:0.1em;text-transform:uppercase;font-family:&#39;Courier New&#39;,monospace">col.</div>
+              <div style="width:18px;height:18px;border-radius:3px;background:rgba(31,58,247,0.15)"></div>
+              <div style="width:18px;height:18px;border-radius:3px;background:rgba(38,50,56,0.07)"></div>
+              <div style="width:18px;height:18px;border-radius:3px;background:rgba(38,50,56,0.07)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anat-card">
+        <div class="ac-tag">O/Content/Drawer V1</div>
+        <div class="ac-name">Drawer</div>
+        <div class="ac-desc">Slide-in overlay panel. Always rendered with a Backdrop behind it. Three width variants depending on complexity. Includes a Header (title + close), ContentSlot, and ActionBar with Cancel + primary action button.</div>
+        <div class="ac-props"><span class="ac-prop">3-col: 474px</span><span class="ac-prop">4-col: 632px</span><span class="ac-prop">5-col: 790px</span><span class="ac-prop">Shadow: elevation/12</span></div>
+        <div class="mini-sf">
+          <div class="mini-sc"><div class="mini-cd" style="background:#ff5f57"></div><div class="mini-cd" style="background:#ffbd2e"></div><div class="mini-cd" style="background:#28c840"></div></div>
+          <div style="display:flex;height:100px;overflow:hidden">
+            <div class="t-backdrop" style="flex:1"></div>
+            <div class="t-drawer" style="width:160px">
+              <div class="t-drawer-header" style="height:40px"><span class="t-drawer-title" style="font-size:12px">{Header}</span><div class="t-drawer-close"></div></div>
+              <div class="t-drawer-body" style="padding:8px 12px;gap:6px">
+                <div class="t-drawer-field" style="height:26px"><div class="t-drawer-field-lbl"></div></div>
+                <div class="t-drawer-field" style="height:26px"><div class="t-drawer-field-lbl" style="width:70%"></div></div>
+              </div>
+              <div class="t-drawer-footer" style="height:36px">
+                <span class="t-cancel" style="font-size:9px">CANCEL</span>
+                <div class="t-action" style="height:22px"><div class="t-action-lbl"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOLUTION HIGHLIGHTS — REIMAGINED ═══ -->
+<section class="sol2-sec">
+  <div class="sol2-header rev">
+    <div class="sol2-kicker">05 — Solution Highlights</div>
+    <h2 class="sol2-h2">Three decisions that<br><em>defined</em> the system.</h2>
+  </div>
+
+  <!-- ── DECISION 1: Token System ── -->
+  <div class="sol2-decision rev">
+    <div class="sol2-text">
+      <div>
+        <span class="sol2-n">01 / 03</span>
+        <h3 class="sol2-title">A system that belongs<br>to the product</h3>
+        <p class="sol2-body">TEJO started as a reskinned MUI library. It ended as something entirely different — a design system with its own identity, its own tokens, and its own rules. The reskinning process wasn't cosmetic: it was the moment the product stopped borrowing a language and started speaking its own.</p>
+      </div>
+      <div class="sol2-impact">
+        <div class="sol2-impact-icon">⬡</div>
+        <div class="sol2-impact-text">
+          <span class="sol2-impact-label">Foundation built</span>
+          <span class="sol2-impact-value">Full semantic token system — colors, spacing, typography, elevation, dark &amp; light mode</span>
+        </div>
+      </div>
+    </div>
+    <div class="sol2-visual">
+      <div class="sol2-token-tree">
+        <!-- Color tokens -->
+        <div class="sol2-tok-sec">
+          <div class="sol2-tok-section">
+            <div class="sol2-tok-hdr">
+              <div class="sol2-tok-icon" style="background:rgba(31,58,247,0.1)">🎨</div>
+              <span class="sol2-tok-title">Color Tokens</span>
+              <span class="sol2-tok-count">6 base · 40+ semantic</span>
+            </div>
+            <div class="sol2-tok-body">
+              <div class="sol2-swatch"><div class="sol2-swatch-color" style="background:#1F3AF7"></div><span class="sol2-swatch-name">primary</span><span class="sol2-swatch-val">#1F3AF7</span></div>
+              <div class="sol2-swatch"><div class="sol2-swatch-color" style="background:#B000F7"></div><span class="sol2-swatch-name">accent</span><span class="sol2-swatch-val">#B000F7</span></div>
+              <div class="sol2-swatch"><div class="sol2-swatch-color" style="background:#F317B0"></div><span class="sol2-swatch-name">highlight</span><span class="sol2-swatch-val">#F317B0</span></div>
+              <div class="sol2-swatch"><div class="sol2-swatch-color" style="background:#323232"></div><span class="sol2-swatch-name">menu</span><span class="sol2-swatch-val">#323232</span></div>
+              <div class="sol2-swatch"><div class="sol2-swatch-color" style="background:#263238;border:1px solid rgba(0,0,0,0.1)"></div><span class="sol2-swatch-name">text/pri</span><span class="sol2-swatch-val">#263238</span></div>
+              <div class="sol2-swatch"><div class="sol2-swatch-color" style="background:#546e7a"></div><span class="sol2-swatch-name">text/sec</span><span class="sol2-swatch-val">#546e7a</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Typography tokens -->
+        <div class="sol2-tok-section">
+          <div class="sol2-tok-hdr">
+            <div class="sol2-tok-icon" style="background:rgba(84,110,122,0.1)">Aa</div>
+            <span class="sol2-tok-title">Typography Scale</span>
+            <span class="sol2-tok-count">Inter · 6 sizes</span>
+          </div>
+          <div class="sol2-tok-body" style="flex-direction:column;gap:4px">
+            <div class="sol2-type-row">
+              <span class="sol2-type-spec">h5 / 1.5rem</span>
+              <span class="sol2-type-preview" style="font-size:20px;font-weight:600">Semi Bold</span>
+            </div>
+            <div class="sol2-type-row">
+              <span class="sol2-type-spec">body1 / 1rem</span>
+              <span class="sol2-type-preview" style="font-size:14px;font-weight:400">Regular body text</span>
+            </div>
+            <div class="sol2-type-row">
+              <span class="sol2-type-spec">caption / .75rem</span>
+              <span class="sol2-type-preview" style="font-size:10px;font-weight:400;letter-spacing:0.04em">CAPTION · LABEL</span>
+            </div>
+          </div>
+        </div>
+        <!-- Spacing + modes -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="sol2-tok-section">
+            <div class="sol2-tok-hdr">
+              <div class="sol2-tok-icon" style="background:rgba(176,0,247,0.08)">⟷</div>
+              <span class="sol2-tok-title" style="font-size:10px">Spacing</span>
+            </div>
+            <div class="sol2-tok-body">
+              <div class="sol2-spacing-row">
+                <div class="sol2-sp" style="width:8px;height:8px"></div>
+                <div class="sol2-sp" style="width:12px;height:12px"></div>
+                <div class="sol2-sp" style="width:16px;height:16px"></div>
+                <div class="sol2-sp" style="width:24px;height:24px"></div>
+                <div class="sol2-sp" style="width:32px;height:32px"></div>
+              </div>
+            </div>
+          </div>
+          <div class="sol2-tok-section">
+            <div class="sol2-tok-hdr">
+              <div class="sol2-tok-icon" style="background:rgba(38,50,56,0.08)">◑</div>
+              <span class="sol2-tok-title" style="font-size:10px">Modes</span>
+            </div>
+            <div class="sol2-tok-body" style="flex-direction:column;gap:5px">
+              <div class="sol2-mode sol2-mode-dk"><div class="sol2-mode-dot"></div><div class="sol2-mode-bar"></div></div>
+              <div class="sol2-mode sol2-mode-lt"><div class="sol2-mode-dot" style="background:#1F3AF7"></div><div class="sol2-mode-bar"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DECISION 2: High-demand components ── -->
+  <div class="sol2-decision rev">
+    <div class="sol2-visual">
+      <div class="sol2-screen-annotated">
+        <!-- Annotated TEJO Main Page mockup -->
+        <div class="sol2-screen-wrap">
+          <div class="sol2-screen-chrome">
+            <div class="sol2-chrome-dot" style="background:#ff5f57"></div>
+            <div class="sol2-chrome-dot" style="background:#ffbd2e"></div>
+            <div class="sol2-chrome-dot" style="background:#28c840"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;height:280px">
+            <!-- AppBar -->
+            <div style="height:30px;background:linear-gradient(92deg,#404040,#323232);display:flex;align-items:center;padding:0 10px;gap:7px;flex-shrink:0">
+              <div style="width:10px;height:10px;background:rgba(255,255,255,0.85);border-radius:2px;position:relative;overflow:hidden"><div style="position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(135deg,#B000F7,#1F3AF7);opacity:0.6"></div></div>
+              <div style="width:40px;height:7px;background:rgba(255,255,255,0.8);border-radius:2px"></div>
+              <div style="flex:1;max-width:140px;height:14px;background:rgba(255,255,255,0.07);border-radius:2px;display:flex;align-items:center;padding:0 6px;gap:4px">
+                <div style="width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,0.3)"></div>
+                <div style="height:4px;flex:1;background:rgba(255,255,255,0.15);border-radius:2px"></div>
+              </div>
+              <div style="display:flex;gap:3px;margin-left:auto">
+                <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.1)"></div>
+                <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.1)"></div>
+                <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.1)"></div>
+              </div>
+            </div>
+            <div style="display:flex;flex:1;overflow:hidden">
+              <!-- AppMenu -->
+              <div style="width:100px;background:#323232;flex-shrink:0;display:flex;flex-direction:column">
+                <div style="padding:5px 8px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+                  <div style="height:7px;width:34px;background:rgba(255,255,255,0.75);border-radius:2px"></div>
+                  <div style="width:10px;height:10px;background:rgba(255,255,255,0.18);border-radius:2px"></div>
+                </div>
+                <div style="flex:1;padding:4px 0;overflow:hidden">
+                  <div style="display:flex;align-items:center;gap:5px;padding:4px 8px;background:rgba(255,255,255,0.06)"><div style="width:8px;height:8px;background:rgba(255,255,255,0.3);border-radius:2px;flex-shrink:0"></div><div style="height:5px;flex:1;background:rgba(255,255,255,0.6);border-radius:2px"></div></div>
+                  <div style="display:flex;align-items:center;gap:5px;padding:4px 8px"><div style="width:8px;height:8px;background:rgba(255,255,255,0.18);border-radius:2px;flex-shrink:0"></div><div style="height:5px;flex:1;background:rgba(255,255,255,0.22);border-radius:2px"></div></div>
+                  <div style="display:flex;align-items:center;gap:5px;padding:4px 8px"><div style="width:8px;height:8px;background:rgba(255,255,255,0.18);border-radius:2px;flex-shrink:0"></div><div style="height:5px;flex:1;background:rgba(255,255,255,0.22);border-radius:2px"></div></div>
+                  <div style="display:flex;align-items:center;gap:5px;padding:4px 8px"><div style="width:8px;height:8px;background:rgba(255,255,255,0.18);border-radius:2px;flex-shrink:0"></div><div style="height:5px;flex:1;background:rgba(255,255,255,0.22);border-radius:2px"></div></div>
+                  <div style="display:flex;align-items:center;gap:5px;padding:4px 8px"><div style="width:8px;height:8px;background:rgba(255,255,255,0.18);border-radius:2px;flex-shrink:0"></div><div style="height:5px;flex:1;background:rgba(255,255,255,0.22);border-radius:2px"></div></div>
+                  <div style="display:flex;align-items:center;gap:5px;padding:4px 8px"><div style="width:8px;height:8px;background:rgba(255,255,255,0.18);border-radius:2px;flex-shrink:0"></div><div style="height:5px;flex:1;background:rgba(255,255,255,0.22);border-radius:2px"></div></div>
+                </div>
+              </div>
+              <!-- Context panel -->
+              <div style="width:76px;background:#fff;border-right:1px solid rgba(38,50,56,0.1);display:flex;flex-direction:column;flex-shrink:0">
+                <div style="height:28px;padding:0 8px;border-bottom:1px solid rgba(38,50,56,0.08);display:flex;align-items:center;justify-content:space-between;flex-shrink:0"><div style="height:5px;background:#263238;border-radius:2px;width:44px"></div><div style="width:10px;height:10px;border-radius:2px;background:rgba(31,58,247,0.12)"></div></div>
+                <div style="flex:1;padding:6px 7px;display:flex;flex-direction:column;gap:4px">
+                  <div style="height:5px;background:rgba(31,58,247,0.28);border-radius:2px;width:80%"></div>
+                  <div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px"></div>
+                  <div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:70%"></div>
+                  <div style="height:1px;background:rgba(38,50,56,0.08);margin:2px 0"></div>
+                  <div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px"></div>
+                  <div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:80%"></div>
+                </div>
+              </div>
+              <!-- Main grid -->
+              <div style="flex:1;display:flex;flex-direction:column;background:#fff;overflow:hidden">
+                <div style="height:28px;border-bottom:1px solid rgba(38,50,56,0.1);display:flex;align-items:center;padding:0 8px;gap:0;flex-shrink:0">
+                  <div style="padding:0 7px;height:100%;display:flex;align-items:center;border-bottom:2px solid #1F3AF7"><div style="height:5px;width:16px;background:#1F3AF7;border-radius:2px;opacity:0.75"></div></div>
+                  <div style="padding:0 7px;height:100%;display:flex;align-items:center"><div style="height:5px;width:14px;background:rgba(38,50,56,0.2);border-radius:2px"></div></div>
+                  <div style="padding:0 7px;height:100%;display:flex;align-items:center"><div style="height:5px;width:14px;background:rgba(38,50,56,0.2);border-radius:2px"></div></div>
+                  <div style="margin-left:auto;display:flex;gap:4px">
+                    <div style="height:16px;padding:0 5px;background:linear-gradient(92deg,#B000F7,#1F3AF7);border-radius:3px;display:flex;align-items:center"><div style="height:4px;width:16px;background:rgba(255,255,255,0.88);border-radius:2px"></div></div>
+                  </div>
+                </div>
+                <div style="height:22px;border-bottom:1px solid rgba(38,50,56,0.06);display:flex;align-items:center;background:rgba(38,50,56,0.015);flex-shrink:0">
+                  <div style="width:22px;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border:1.5px solid rgba(38,50,56,0.28);border-radius:2px"></div></div>
+                  <div style="flex:1;padding:0 6px"><div style="height:5px;background:rgba(38,50,56,0.3);border-radius:2px;width:70%"></div></div>
+                  <div style="flex:1;padding:0 6px"><div style="height:5px;background:rgba(38,50,56,0.3);border-radius:2px;width:55%"></div></div>
+                  <div style="flex:1;padding:0 6px"><div style="height:5px;background:rgba(38,50,56,0.3);border-radius:2px;width:65%"></div></div>
+                </div>
+                <div style="height:20px;border-bottom:1px solid rgba(38,50,56,0.06);display:flex;align-items:center"><div style="width:22px;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border:1.5px solid rgba(38,50,56,0.2);border-radius:2px"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:85%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:60%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:78%"></div></div></div>
+                <div style="height:20px;border-bottom:1px solid rgba(38,50,56,0.06);display:flex;align-items:center"><div style="width:22px;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border:1.5px solid rgba(38,50,56,0.2);border-radius:2px"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:62%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:88%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:50%"></div></div></div>
+                <div style="height:20px;border-bottom:1px solid rgba(38,50,56,0.06);display:flex;align-items:center"><div style="width:22px;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border:1.5px solid rgba(38,50,56,0.2);border-radius:2px"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:90%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:42%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:70%"></div></div></div>
+                <div style="height:20px;border-bottom:1px solid rgba(38,50,56,0.06);display:flex;align-items:center"><div style="width:22px;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border:1.5px solid rgba(38,50,56,0.2);border-radius:2px"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:74%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:58%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:83%"></div></div></div>
+                <div style="height:20px;border-bottom:1px solid rgba(38,50,56,0.06);display:flex;align-items:center"><div style="width:22px;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border:1.5px solid rgba(38,50,56,0.2);border-radius:2px"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:48%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:76%"></div></div><div style="flex:1;padding:0 6px"><div style="height:4px;background:rgba(38,50,56,0.1);border-radius:2px;width:92%"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating callout badges -->
+        <div class="sol2-callout" style="top:18%;left:6%">
+          <div class="sol2-callout-dot"></div>
+          <div class="sol2-callout-line"></div>
+          <div class="sol2-callout-badge">AppBar</div>
+        </div>
+        <div class="sol2-callout" style="top:50%;left:2%">
+          <div class="sol2-callout-dot"></div>
+          <div class="sol2-callout-line"></div>
+          <div class="sol2-callout-badge">AppMenu</div>
+        </div>
+        <div class="sol2-callout" style="top:40%;left:30%">
+          <div class="sol2-callout-dot"></div>
+          <div class="sol2-callout-line"></div>
+          <div class="sol2-callout-badge">ContextPanel</div>
+        </div>
+        <div class="sol2-callout" style="top:28%;right:4%">
+          <div class="sol2-callout-dot"></div>
+          <div class="sol2-callout-line" style="transform:rotate(180deg)"></div>
+          <div class="sol2-callout-badge">DataGrid</div>
+        </div>
+      </div>
+    </div>
+    <div class="sol2-text">
+      <div>
+        <span class="sol2-n">02 / 03</span>
+        <h3 class="sol2-title">High-demand components<br>as the backbone</h3>
+        <p class="sol2-body">The prioritization was deliberate: drawers, modals, panels, the App Menu, the App Bar — the components every user touches every session. Getting these right first meant the most visible parts of the interface became the most consistent. Everything else built on top of that trust.</p>
+      </div>
+      <div class="sol2-impact">
+        <div class="sol2-impact-icon" style="background:linear-gradient(135deg,#1F3AF7,#546e7a)">⬚</div>
+        <div class="sol2-impact-text">
+          <span class="sol2-impact-label">Priority strategy</span>
+          <span class="sol2-impact-value">AppBar, AppMenu, Drawer, Context Panel, DataGrid — built first, used everywhere</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DECISION 3: Documentation ── -->
+  <div class="sol2-decision rev">
+    <div class="sol2-text">
+      <div>
+        <span class="sol2-n">03 / 03</span>
+        <h3 class="sol2-title">Documentation<br>as the real product</h3>
+        <p class="sol2-body">A component without documentation is just a file. Every element in TEJO shipped with anatomy, specs, usage guidelines, and interaction behavior — making it possible for a new designer or developer to onboard without relying on tribal knowledge. Done meant self-explanatory.</p>
+      </div>
+      <div class="sol2-impact">
+        <div class="sol2-impact-icon" style="background:linear-gradient(135deg,#F317B0,#B000F7)">📄</div>
+        <div class="sol2-impact-text">
+          <span class="sol2-impact-label">Coverage</span>
+          <span class="sol2-impact-value">100+ components — each with anatomy, variants, props, behavior &amp; interaction specs</span>
+        </div>
+      </div>
+    </div>
+    <div class="sol2-visual" style="padding:36px;flex-direction:column;gap:10px;align-items:stretch">
+      <!-- Component spec card — AppMenu as example -->
+      <div class="sol2-doc-card">
+        <div class="sol2-doc-topbar">
+          <span class="sol2-doc-topbar-tag">O/Navigation</span>
+          <span class="sol2-doc-topbar-name">AppMenu</span>
+          <span class="sol2-doc-topbar-date">Last update: Nov 18, 2025</span>
+        </div>
+        <div class="sol2-doc-body">
+          <div class="sol2-doc-spec">
+            <div class="sol2-doc-spec-hd">Properties</div>
+            <div class="sol2-prop-row"><span class="sol2-prop-key">product</span><span class="sol2-prop-val">Cases (TejoApp)</span></div>
+            <div class="sol2-prop-row"><span class="sol2-prop-key">type</span><span class="sol2-prop-val">Default</span></div>
+            <div class="sol2-prop-row"><span class="sol2-prop-key">width</span><span class="sol2-prop-val">316px · 58px</span></div>
+            <div class="sol2-prop-row"><span class="sol2-prop-key">bg</span><span class="sol2-prop-val">#323232</span></div>
+          </div>
+          <div class="sol2-doc-anatomy">
+            <div class="sol2-anat-hd">Anatomy</div>
+            <div class="sol2-anat-item"><div class="sol2-anat-dot sol2-anat-dot-a"></div><span class="sol2-anat-label">ProductHeader</span></div>
+            <div class="sol2-anat-item"><div class="sol2-anat-dot sol2-anat-dot-b"></div><span class="sol2-anat-label">ListItem × 11</span></div>
+            <div class="sol2-anat-item"><div class="sol2-anat-dot sol2-anat-dot-c"></div><span class="sol2-anat-label">CollapseButton</span></div>
+            <div class="sol2-anat-item"><div class="sol2-anat-dot sol2-anat-dot-d"></div><span class="sol2-anat-label">SettingsFooter</span></div>
+          </div>
+        </div>
+        <div class="sol2-doc-states">
+          <span class="sol2-state sol2-state-enabled">Enabled</span>
+          <span class="sol2-state sol2-state-hover">Hovered</span>
+          <span class="sol2-state sol2-state-focus">Active</span>
+          <span class="sol2-state sol2-state-disabled">Collapsed</span>
+        </div>
+      </div>
+      <!-- Drawer spec card -->
+      <div class="sol2-doc-card">
+        <div class="sol2-doc-topbar">
+          <span class="sol2-doc-topbar-tag">O/Content</span>
+          <span class="sol2-doc-topbar-name">Drawer V1</span>
+          <span class="sol2-doc-topbar-date">Last update: Nov 18, 2025</span>
+        </div>
+        <div class="sol2-doc-body">
+          <div class="sol2-doc-spec">
+            <div class="sol2-doc-spec-hd">Properties</div>
+            <div class="sol2-prop-row"><span class="sol2-prop-key">width</span><span class="sol2-prop-val">474 · 632 · 790</span></div>
+            <div class="sol2-prop-row"><span class="sol2-prop-key">shadow</span><span class="sol2-prop-val">elevation/12</span></div>
+            <div class="sol2-prop-row"><span class="sol2-prop-key">backdrop</span><span class="sol2-prop-val">rgba(4,10,21,.7)</span></div>
+          </div>
+          <div class="sol2-doc-anatomy">
+            <div class="sol2-anat-hd">Anatomy</div>
+            <div class="sol2-anat-item"><div class="sol2-anat-dot sol2-anat-dot-a"></div><span class="sol2-anat-label">M/Navigation/Header</span></div>
+            <div class="sol2-anat-item"><div class="sol2-anat-dot sol2-anat-dot-b"></div><span class="sol2-anat-label">O/Content/ContentSlot</span></div>
+            <div class="sol2-anat-item"><div class="sol2-anat-dot sol2-anat-dot-c"></div><span class="sol2-anat-label">M/Navigation/ActionBar</span></div>
+          </div>
+        </div>
+        <div class="sol2-doc-states">
+          <span class="sol2-state sol2-state-enabled">3 Columns</span>
+          <span class="sol2-state sol2-state-hover">4 Columns</span>
+          <span class="sol2-state sol2-state-focus">5 Columns</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<!-- ── END SOLUTION HIGHLIGHTS ── -->
+
+<!-- ═══ RESULTS ═══ -->
+<section class="res-sec">
+  <div class="rbg rb1"></div><div class="rbg rb2"></div>
+  <div class="res-in">
+    <div class="wrap">
+      <div class="slbl rev"><span class="sn">06</span><span class="sd"></span><span class="sm">Results &amp; Impact</span></div>
+      <div class="rh rev">
+        <h2 class="sh2">Numbers that<br><span class="gt">tell the story.</span></h2>
+        <p style="font-size:15px;line-height:1.8;color:var(--t2)">Conservative benchmarks drawn from industry data on comparable design system implementations in enterprise SaaS products.</p>
+      </div>
+      <div class="mets">
+        <div class="met rev"><div class="mv">↓ ~40%</div><div class="md">reduction in UI inconsistency reports during design reviews</div></div>
+        <div class="met rev d1"><div class="mv">↑ ~30%</div><div class="md">faster onboarding for new designers and developers</div></div>
+        <div class="met rev d2"><div class="mv">100+</div><div class="md">components documented with anatomy, specs &amp; interaction behavior</div></div>
+      </div>
+      <div class="rnat rev">
+        <div class="rn"><p>Having a design system didn't just make the interface more consistent — it changed how the team worked together. <strong>Design and development stopped translating from two different dialects and started operating from the same source of truth.</strong> The visual gap between what was designed and what was shipped narrowed significantly.</p></div>
+        <div class="rn"><p>For a product serving some of the most demanding organizations in the legal industry, that coherence is not a detail. <strong>It's a signal of maturity</strong> — one that the product now carries in every screen, every component, and every interaction.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LEARNINGS ═══ -->
+<section class="learn-sec">
+  <div class="wrap">
+    <div class="slbl rev"><span class="sn">07</span><span class="sd"></span><span class="sm">Learnings &amp; Reflection</span></div>
+    <h2 class="sh2 rev" style="margin-bottom:72px">What the system<br><span class="gt">taught me.</span></h2>
+    <div class="lgrid">
+      <div class="lc rev"><div class="ln">01 / 03</div><div class="lb"></div><div class="lt">Logic before aesthetics</div><p class="lbd">Building a design system is an exercise in logic as much as in craft. Every decision has downstream consequences. A poorly named token, a component with hidden dependencies, a variant added without documentation — any of these can quietly break the system for everyone using it.</p></div>
+      <div class="lc rev d1"><div class="ln">02 / 03</div><div class="lb"></div><div class="lt">Attention to detail is respect</div><p class="lbd">The most important skill developed through TEJO wasn't visual — it was the discipline to think three steps ahead before making a change. Attention to detail inside a design system isn't perfectionism. It's respect for the people who will use it after you.</p></div>
+      <div class="lc rev d2"><div class="ln">03 / 03</div><div class="lb"></div><div class="lt">A system needs a guardian</div><p class="lbd">With more resources, a dedicated designer focused 100% on the system from day one would have accelerated everything. A design system is a living product — it needs sustained attention. TEJO continues to evolve alongside new Figma capabilities and new product decisions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="foot">
+  <div class="fi">
+    <div class="fl">
+      <div class="fname">TEJO Design System</div>
+      <div class="fmeta">UX/UI Designer &amp; DS Guardian &nbsp;·&nbsp; Legal Tech &nbsp;·&nbsp; B2B SaaS &nbsp;·&nbsp; 2024–2025</div>
+    </div>
+    <div class="fpill-footer"><div class="fp-dot"></div>Ongoing · Active System</div>
+  </div>
+</footer>
+
+<script>
+// ── SCROLL REVEAL ──
+const revs = document.querySelectorAll('.rev');
+const io = new IntersectionObserver(e => {
+  e.forEach(x => { if(x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } });
+}, {threshold:0.07});
+revs.forEach(el => io.observe(el));
+
+
+// ══════════════════════════════════════════
+//  TEMPLATES SECTION — CINEMATIC STICKY SCROLL
+// ══════════════════════════════════════════
+(function(){
+  const track = document.getElementById('tmplTrack');
+  if(!track) return;
+
+  const slides = [0,1,2,3].map(i => document.getElementById('tmplSlide'+i));
+  const dots   = document.querySelectorAll('.tmpl-dot');
+  const counter    = document.getElementById('tmplCounter');
+  const nameEl     = document.getElementById('tmplName');
+  const descEl     = document.getElementById('tmplDesc');
+  const pillsEl    = document.getElementById('tmplPills');
+  const progressEl = document.getElementById('tmplProgress');
+  const hintEl     = document.getElementById('tmplHint');
+  const stepNumEl  = document.getElementById('tmplStepNum');
+  const synopsisEl = document.getElementById('tmplSynopsisText');
+
+  // ── Template data ──────────────────────────────────────────────────────
+  const DATA = [
+    {
+      n:'01', name:'Main Page',
+      desc:'The foundational layout: AppBar + AppMenu + collapsed ContextPanel + DataGrid. Every Neostella session starts here.',
+      synopsis:'<strong>The entry point to every case.</strong> The compact grid toolbar — <em>icons only, no labels</em> — keeps the DataGrid uncluttered so law firm staff can process hundreds of records without visual fatigue.',
+      pills:['AppBar','AppMenu','ContextPanel','DataGrid'], inactive:['FiltersBar','Backdrop','Drawer']
+    },
+    {
+      n:'02', name:'Main Page + Filters',
+      desc:"Context Panel expanded with filter tree-views. The toolbar's label-free design keeps the grid compact and focused on the data.",
+      synopsis:'<strong>Filters as first-class navigation.</strong> Moving the filter section from vertical to horizontal — and keeping it persistent — lets users drill into large case loads without losing their place. <em>ContextPanel + FiltersBar working together.</em>',
+      pills:['AppBar','AppMenu','ContextPanel','FiltersBar','DataGrid'], inactive:['Backdrop','Drawer']
+    },
+    {
+      n:'03', name:'Drawer — 3 Columns',
+      desc:'Slide-in panel (474px) with Backdrop overlay. Always paired with a Header, ContentSlot, and ActionBar for Cancel + primary action.',
+      synopsis:'<strong>Focused input without page navigation.</strong> The Backdrop overlay maintains context — the user never loses track of where they are. <em>Three width variants</em> (474px, 632px, 790px) scale with form complexity.',
+      pills:['AppBar','AppMenu','Backdrop','Drawer'], inactive:['ContextPanel','FiltersBar','DataGrid']
+    },
+    {
+      n:'04', name:'2nd Level Page',
+      desc:'Deep navigation: back button, client metadata, tags, ContextPanel, Tabs + FiltersBar + DataGrid all composing a rich case detail view.',
+      synopsis:'<strong>Every piece of a case, one scroll away.</strong> The PageHeader carries client identity, project type, and status tags — so the user always knows <em>whose case and what stage</em> before touching any action.',
+      pills:['AppBar','AppMenu','PageHeader','ContextPanel','FiltersBar','DataGrid'], inactive:['Backdrop','Drawer']
+    }
+  ];
+
+  let current = -1;
+  let hintDismissed = false;
+
+  // ── setSlide ───────────────────────────────────────────────────────────
+  function setSlide(idx){
+    if(idx === current) return;
+    const prev = current;
+    current = idx;
+
+    // Dismiss scroll hint after first change
+    if(!hintDismissed && hintEl){
+      hintDismissed = true;
+      hintEl.classList.add('hidden');
+    }
+
+    // Slides transition
+    slides.forEach((s, i) => {
+      if(!s) return;
+      if(i === idx){
+        s.classList.remove('exit-up');
+        // Tiny rAF delay so browser paints the removal first
+        requestAnimationFrame(()=>{ s.classList.add('active'); });
+      } else if(i === prev){
+        s.classList.remove('active');
+        s.classList.add('exit-up');
+        const clear = ()=>{ if(!s.classList.contains('active')) s.classList.remove('exit-up'); };
+        setTimeout(clear, 350);
+      } else {
+        s.classList.remove('active','exit-up');
+      }
+    });
+
+    // Dots
+    dots.forEach((d,i) => d.classList.toggle('active', i===idx));
+
+    // Progress bar — height goes 25% → 50% → 75% → 100%
+    if(progressEl) progressEl.style.height = ((idx+1)/4*100)+'%';
+
+    // Step badge
+    if(stepNumEl) stepNumEl.textContent = DATA[idx].n;
+
+    // Left panel text — fade out → swap → fade in
+    const d = DATA[idx];
+    [nameEl,descEl,pillsEl,synopsisEl].forEach(el=>{ if(el){ el.style.opacity='0'; el.style.transform='translateY(8px)'; } });
+    counter.textContent = d.n;
+
+    setTimeout(()=>{
+      if(nameEl){ nameEl.textContent = d.name; }
+      if(descEl){ descEl.textContent = d.desc; }
+      if(synopsisEl){ synopsisEl.innerHTML = d.synopsis; }
+      // Rebuild pills
+      if(pillsEl){
+        pillsEl.innerHTML = '';
+        d.pills.forEach(p => {
+          const sp = document.createElement('span');
+          sp.className = 'tmpl-pill active'; sp.textContent = p;
+          pillsEl.appendChild(sp);
+        });
+        d.inactive.forEach(p => {
+          const sp = document.createElement('span');
+          sp.className = 'tmpl-pill'; sp.textContent = p;
+          pillsEl.appendChild(sp);
+        });
+      }
+      [nameEl,descEl,pillsEl,synopsisEl].forEach(el=>{
+        if(el){ el.style.opacity='1'; el.style.transform='translateY(0)'; }
+      });
+    }, 160);
+  }
+
+  // Smooth opacity/transform transitions on these elements
+  [nameEl,descEl,pillsEl,synopsisEl].forEach(el=>{
+    if(el) el.style.cssText += 'transition:opacity .28s ease,transform .28s ease;';
+  });
+
+  // ── onScroll ───────────────────────────────────────────────────────────
+  function onScroll(){
+    const rect = track.getBoundingClientRect();
+    const trackH = track.offsetHeight;
+    const vh = window.innerHeight;
+    const scrolled = -rect.top;
+    const maxScroll = trackH - vh;
+    if(scrolled < 0 || scrolled > maxScroll + 10) return;
+
+    // Continuous progress (0→1) for smooth progress bar between zone boundaries
+    const raw = Math.max(0, Math.min(1, scrolled / maxScroll));
+
+    // Zone = which slide (0-3)
+    const zone = Math.min(3, Math.floor(raw * 4));
+    setSlide(zone);
+
+    // Fine-grained progress within each zone (for the progress bar fill)
+    // Each zone occupies 25% of the bar, plus we add fractional within zone
+    const zoneProgress = (raw * 4) - zone; // 0→1 within current zone
+    const barPct = ((zone + zoneProgress) / 4) * 100;
+    if(progressEl) progressEl.style.height = Math.max(4, barPct) + '%';
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll(); // init
+
+  // ── Dot click — jump scroll ────────────────────────────────────────────
+  dots.forEach((d, i) => {
+    d.addEventListener('click', () => {
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      const trackH = track.offsetHeight;
+      const vh = window.innerHeight;
+      const maxScroll = trackH - vh;
+      // Scroll to the start of each zone
+      const target = trackTop + (i / 4) * maxScroll + 8;
+      window.scrollTo({top: target, behavior:'smooth'});
+    });
+  });
+
+})();
+
+
+// ── DRAG SCROLL STRIP (legacy strip — kept for compat) ──
+
+const strip = document.getElementById('strip');
+let drag=false,sx,sl;
+if(strip){
+  strip.addEventListener('mousedown',e=>{drag=true;sx=e.pageX-strip.offsetLeft;sl=strip.scrollLeft;strip.style.cursor='grabbing'});
+  strip.addEventListener('mouseleave',()=>{drag=false;strip.style.cursor='grab'});
+  strip.addEventListener('mouseup',()=>{drag=false;strip.style.cursor='grab'});
+  strip.addEventListener('mousemove',e=>{if(!drag)return;e.preventDefault();strip.scrollLeft=sl-(e.pageX-strip.offsetLeft-sx)*1.5});
+}
+</script>
+
+
+</body></html>
